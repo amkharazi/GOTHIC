@@ -1,0 +1,25 @@
+dataset          = seeds
+run_id           = seeds_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+k_neighbors      = 30
+k_target         = 3
+
+Train NMI        = 0.484144
+Train AMI        = 0.477997
+Train ARI        = 0.368255
+Train FMI        = 0.602409
+Train Silhouette = 0.350951
+Train DB         = 0.880097
+Train CH         = 144.961414
+Train ACC        = 0.589286
+
+Test NMI         = 0.502074
+Test AMI         = 0.471494
+Test ARI         = 0.386552
+Test FMI         = 0.625197
+Test Silhouette  = 0.200951
+Test DB          = 0.787545
+Test CH          = 34.838180
+Test ACC         = 0.619048

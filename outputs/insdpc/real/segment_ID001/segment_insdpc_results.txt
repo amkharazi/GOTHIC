@@ -1,0 +1,25 @@
+dataset          = segment
+run_id           = segment_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+k_neighbors      = 30
+k_target         = 7
+
+Train NMI        = 0.486319
+Train AMI        = 0.483525
+Train ARI        = 0.262069
+Train FMI        = 0.403512
+Train Silhouette = 0.153632
+Train DB         = 1.472333
+Train CH         = 306.899630
+Train ACC        = 0.439935
+
+Test NMI         = 0.507139
+Test AMI         = 0.495181
+Test ARI         = 0.272816
+Test FMI         = 0.423972
+Test Silhouette  = 0.215238
+Test DB          = 0.990909
+Test CH          = 212.406766
+Test ACC         = 0.497835

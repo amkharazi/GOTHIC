@@ -1,0 +1,28 @@
+dataset          = ionosphere
+run_id           = ionosphere_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 2
+affinity         = rbf
+gamma            = 1.0
+n_neighbors      = 10
+assign_labels    = kmeans
+
+Train NMI        = 0.053030
+Train AMI        = 0.049963
+Train ARI        = -0.036388
+Train FMI        = 0.604183
+Train Silhouette = 0.222796
+Train DB         = 1.503432
+Train CH         = 48.859973
+Train ACC        = 0.508897
+
+Test NMI         = 0.041000
+Test AMI         = 0.015489
+Test ARI         = 0.022762
+Test FMI         = 0.727738
+Test Silhouette  = 0.323556
+Test DB          = 0.498660
+Test CH          = 3.305509
+Test ACC         = 0.657143

@@ -1,0 +1,38 @@
+dataset          = segment
+model            = idec
+run_id           = segment_ID001
+seed             = 42
+device           = cpu
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 7
+
+latent_dim       = 16
+hidden_dim       = 128
+dropout          = 0.0
+batch_size       = 256
+pretrain_epochs  = 100
+finetune_epochs  = 200
+lr               = 0.001
+weight_decay     = 0.0
+alpha            = 1.0
+gamma            = 1.0
+update_interval  = 10
+
+Train NMI        = 0.493205
+Train AMI        = 0.490297
+Train ARI        = 0.342701
+Train FMI        = 0.463424
+Train Sil(Z)     = 0.341853
+Train DB(Z)      = 0.961276
+Train CH(Z)      = 906.910255
+Train ACC        = 0.493506
+
+Test NMI         = 0.566040
+Test AMI         = 0.559390
+Test ARI         = 0.391831
+Test FMI         = 0.507034
+Test Sil(Z)      = 0.431436
+Test DB(Z)       = 0.953780
+Test CH(Z)       = 402.843664
+Test ACC         = 0.562771

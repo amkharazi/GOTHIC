@@ -1,0 +1,45 @@
+dataset          = ionosphere
+run_id           = ionosphere_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+
+reduce_dim       = none
+pca_trigger_dim  = 100
+pca_dim          = 64
+max_density_dim  = 64
+used_dim         = 34
+
+n_micro          = 10
+k_target         = 2
+kmeans_n_init    = 50
+kmeans_max_iter  = 500
+dist_quantile    = 0.9
+dist_thresh      = 5.325259685516357
+b_boundary       = 5
+
+d_model          = 32
+n_heads          = 4
+attn_hidden      = 64
+n_transformer_layers = 2
+train_epochs     = 2000
+lr               = 0.001
+weight_decay     = 0.0001
+
+Train NMI        = 0.275018
+Train AMI        = 0.272896
+Train ARI        = 0.375192
+Train FMI        = 0.734022
+Train Silhouette = 0.134953
+Train DB         = 3.276465
+Train CH         = 18.726356
+Train ACC        = 0.811388
+
+Test NMI         = 0.900512
+Test AMI         = 0.899369
+Test ARI         = 0.942521
+Test FMI         = 0.973503
+Test Silhouette  = 0.712846
+Test DB          = 0.485736
+Test CH          = 235.940013
+Test ACC         = 0.985714

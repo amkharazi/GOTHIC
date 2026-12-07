@@ -1,312 +1,140 @@
-# Fast Start
-
-Checkout `run.sh` for ready-to-run benchmark commands.
-
-> Example (Real dataset / **Wine** + **GOTHIC**):
->
-> ```bash
-> python runner.py --model gothic --run_id wine_ID001 --dataset wine --seed 42 --train_fraction 0.8 --split_strategy balanced --n_micro 5 --kmeans_n_init 50 --kmeans_max_iter 500 --dist_quantile 0.6 --b_boundary 5 --d_model 128 --n_heads 2 --attn_hidden 64 --n_transformer_layers 3 --train_epochs 2000 --lr 0.003 --weight_decay 0.001 --k_target 3 --data_root datasets --out_dir outputs/gothic/real
-> ```
-
-Windows reminder (Git Bash):
-
-```text
-"C:\Program Files\Git\usr\bin\bash.exe" -lc "cd '/c/Users/Snapp! Pay/Desktop/GOTHIC/GOTHIC' && bash run.sh"
-```
-
----
-
 # GOTHIC: Graph-Overclustered Transformer-based Hierarchical Integrated Clustering
 
-GOTHIC is an experimental clustering framework that combines:
-
-- **Over-clustering** (KMeans → many micro-clusters),
-- A **graph** over micro-clusters (edges based on centroid + boundary + density),
-- A **Transformer-based pair scorer** over that graph,
-- **Hierarchical merging** of micro-clusters guided by learned pairwise scores.
-
-Acronym:
-
-> **G**raph-**O**verclustered **T**ransformer-based **H**ierarchical **I**ntegrated **C**lustering
-
-This repo also contains **baseline models** (classical + deep) so you can benchmark GOTHIC side-by-side on both synthetic and real datasets.
+**Authors:** Amir Mohammad Kharazi, Hossein Eyvazi, Maedeh Sadat Tahaei  
+**Affiliation:** SIML Lab, Artificial Intelligence Group, Department of Computer Engineering, Iran University of Science and Technology (IUST), Tehran, Iran  
+**Repository:** [https://github.com/amkharazi/GOTHIC](https://github.com/amkharazi/GOTHIC)
 
 ---
 
-## Supported models (`runner.py --model ...`)
+## Overview
 
-Common pattern:
+**GOTHIC** frames clustering as **micro-cluster merging**:
+
+1. **Over-clustering (`K`-means):** Partition training data into $K$ compact micro-clusters and extract geometric descriptors (centroid, log-size, mean radius, radius std, log-density) plus top-$b$ outer-shell boundary representatives.
+2. **Sparse micro-cluster graph:** Connect micro-clusters via a data-adaptive distance quantile threshold `--dist_quantile` (optionally reinforced by a symmetric `--min_knn` connectivity floor) with 5D edge features combining centroid proximity, boundary-shell distance, and log-density compatibility.
+3. **Transformer pair scorer:** Encode unordered micro-cluster tokens with multi-head global self-attention and predict pairwise merge probabilities $p_{ij}$ using a pair MLP trained on same-cluster micro-cluster targets.
+4. **Greedy hierarchical merging (Union-Find):** Merge highest-probability pairs (optionally prioritized via two-stage confidence floor `--prob_floor`) until $K_{\mathrm{target}}$ macro-clusters remain, with a deterministic centroid-distance fallback. At test time, inference is completely **label-free** via nearest-micro-centroid assignment.
+
+---
+
+## What's New in This Release
+
+- **Expanded 20-Benchmark Suite (`dataset.py`, `loader.py`):** Added `noisy_moons` (`make_moons`) and 6 OpenML benchmarks (`seeds`, `banknote`, `segment`, `ionosphere`, `vehicle`, `pendigits`, $N=10{,}992$) alongside the original 13 SIPU/UCI/sklearn benchmarks (`9` synthetic + `11` real).
+- **Graph Stabilization & Two-Stage Merging (`gothic_model.py`):**
+  - `--min_knn <int>`: Minimum symmetric $k$-NN degree floor per micro-node (eliminates isolated boundary collapses under a single fixed rule).
+  - `--prob_floor <float>`: Confidence-first stage-1 Union-Find threshold before fallback merges.
+- **Comprehensive Evaluation Suite (`experiments/`):**
+  - **Granular-Ball Baselines:** `GBSC` (TKDE 2023), `GB-DP` (TNNLS 2023), `GBC`.
+  - **Supervised & Architectural Ablations:** `Seeded-KMeans`, `NCA+KMeans`, `Sup-MLP`, `Sup-PairMLP` (no-Transformer ablation).
+  - **Multi-Seed Split Robustness & Single-Rule Fixed Config:** 5-seed random 80%/20% splits, 3-seed balanced splits, `Fixed Naive` vs. `Fixed+kNN`.
+  - **Partial Supervision Label Budget:** Stratified `10%`, `25%`, `50%`, `100%` training label sweeps.
+  - **Wilcoxon Signed-Rank Tests & CPU Wall-Clock Runtime Benchmarks.**
+- **Springer Nature Manuscript (`paper content/`):** Complete LaTeX source (`sn-article.tex`), BibTeX (`sn-bibliography.bib`), figures (`paper content/figures/`), and compiled 33-page PDF (`sn-article.pdf`).
+
+---
+
+## Fast Start
+
+Checkout `run.sh` for ready-to-run benchmark commands, or run `runner.py` directly:
 
 ```bash
-python runner.py --model <model_name> --run_id <ID> --dataset <dataset_name> ...other args...
+# Compound (Synthetic, 6 clusters)
+python runner.py --model gothic --run_id compound_ID001 --dataset compound \
+  --seed 42 --train_fraction 0.8 --split_strategy balanced \
+  --n_micro 91 --kmeans_n_init 50 --kmeans_max_iter 500 \
+  --dist_quantile 0.3 --b_boundary 5 --d_model 32 --n_heads 4 \
+  --attn_hidden 64 --n_transformer_layers 2 --train_epochs 2000 \
+  --lr 0.001 --weight_decay 0.0001 --k_target 6 --data_root datasets --out_dir outputs/gothic/synthetic
+
+# Wine (Real, 3 clusters) with optional graph stabilization (--min_knn 4 --prob_floor 0.5)
+python runner.py --model gothic --run_id wine_ID001 --dataset wine \
+  --seed 42 --train_fraction 0.8 --split_strategy balanced \
+  --n_micro 5 --kmeans_n_init 50 --kmeans_max_iter 500 \
+  --dist_quantile 0.6 --min_knn 4 --prob_floor 0.5 --b_boundary 5 \
+  --d_model 128 --n_heads 2 --attn_hidden 64 --n_transformer_layers 3 \
+  --train_epochs 2000 --lr 0.003 --weight_decay 0.001 --k_target 3 \
+  --data_root datasets --out_dir outputs/gothic/real
 ```
 
-Currently supported (based on the latest benchmark runs):
+---
 
-- `gothic` — Graph over micro-clusters + Transformer pair scorer + hierarchical merging (main method)
-- `kmeans` — KMeans baseline
-- `dbscan` — DBSCAN baseline
-- `hdbscan` — HDBSCAN baseline
-- `insdpc` — INSDPC baseline
-- `amd_dbscan` — AMD-DBSCAN baseline
-- `mdbscan` — MDBSCAN baseline
-- `spectral` — Spectral clustering baseline
-- `idec` — Improved Deep Embedded Clustering baseline
-- `gnn` — GNN clustering baseline
-- `gnn_contrastive` — contrastive GNN clustering variant
+## Supported Models (`runner.py --model ...`)
 
-> Note: different models accept different hyperparameters, but they share the same **experiment management** (`--dataset`, `--seed`, `--run_id`, `--data_root`, `--out_dir`) and produce a consistent **results.txt + figures** layout.
+| Family | Models |
+|---|---|
+| **Proposed** | `gothic` |
+| **Centroid / Graph** | `kmeans`, `spectral` |
+| **Density-Based** | `dbscan`, `hdbscan`, `insdpc`, `amd_dbscan`, `mdbscan` |
+| **Deep / GNN** | `idec`, `gnn`, `gnn_contrastive` |
+| **Granular-Ball (`experiments/`)** | `GBSC`, `GB-DP`, `GBC` |
+| **Supervised / Ablation (`experiments/`)** | `Seeded-KMeans`, `NCA+KMeans`, `Sup-MLP`, `Sup-PairMLP` |
 
 ---
 
-## Supported datasets
+## Supported Datasets (`20` Total)
 
-### Synthetic (`datasets/synthetic/`)
+- **Synthetic (`datasets/synthetic/`, 9):** `compound`, `aggregation`, `d31`, `flame`, `jain`, `pathbased`, `r15` (SIPU), `noisy_circles`, `noisy_moons` (`scikit-learn`).
+- **Real (`datasets/real/`, 11):** `breast_cancer`, `iris`, `wine`, `digits`, `olivetti_faces` (`scikit-learn`), plus `seeds`, `banknote`, `ionosphere`, `vehicle`, `segment`, `pendigits` (OpenML).
 
-SIPU-style 2D datasets (downloaded as `.txt`):
+Download or materialize datasets locally via:
 
-- `compound` → `Compound.txt`
-- `aggregation` → `Aggregation.txt`
-- `d31` → `D31.txt`
-- `flame` → `flame.txt`
-- `jain` → `jain.txt`
-- `pathbased` → `pathbased.txt`
-- `r15` → `R15.txt`
-
-Plus:
-
-- `noisy_circles` → generated via `sklearn.make_circles`, saved as `noisy_circles.csv` (`x1, x2, label`)
-
-### Real (`datasets/real/`)
-
-CSV datasets (features + final `label` column):
-
-- `breast_cancer`
-- `iris`
-- `wine`
-- `digits` (sklearn digits)
-- `olivetti_faces` (sklearn Olivetti faces)
+```bash
+python dataset.py                       # all 20 datasets
+python dataset.py --datasets compound pendigits
+```
 
 ---
 
-## High-dimensional datasets (PCA / feature caps)
+## Key Benchmark Highlights (20-Dataset Mean)
 
-Some datasets (e.g., **digits**, **olivetti_faces**) are high-dimensional. Recent updates add optional dimensionality control so runs remain stable and fast:
+| Method | Supervision | Mean NMI | Mean ARI | Mean ACC |
+|---|---|---|---|---|
+| **GOTHIC (Tuned, Bal.)** | Edge targets (train only) | **0.94** | **0.90** | **0.96** |
+| **GOTHIC-Fixed+kNN** (5-seed Bal. / Rand) | Single rule, $k_{\min}=4$ | — | 0.83 / 0.77 | 0.91 / 0.89 |
+| **Sup-PairMLP** (No-Transformer Ablation) | Edge targets (train only) | 0.91 | 0.86 | 0.93 |
+| **GBSC** (TKDE 2023) | Unsupervised | 0.62 | 0.52 | 0.73 |
+| **GB-DP** (TNNLS 2023) | Unsupervised | 0.57 | 0.44 | 0.71 |
+| **Seeded-KMeans** | Semi-supervised | 0.66 | 0.60 | 0.81 |
+| **NCA+KMeans** | Supervised | 0.67 | 0.62 | 0.82 |
 
-- `--reduce_dim {none,pca}`  
-  - `none`: use original features  
-  - `pca`: reduce to `--pca_dim` components before graph + density features
-- `--pca_trigger_dim <int>`  
-  If the original dimensionality `d` is above this threshold, PCA reduction can be enabled automatically (depending on your configuration).
-- `--pca_dim <int>`  
-  PCA output dimensionality (common value: `128`).
-- `--max_density_dim <int>`  
-  Caps the dimensionality used specifically in density-related computations (common value: `64`).
-
-These settings are logged per run (e.g., `reduce_dim`, `used_dim`) so your summaries remain reproducible.
-
----
-
-## High-level idea (GOTHIC)
-
-Given a dataset \(X \in \mathbb{R}^{N \times d}\) with labels \(y\) (used **only** for supervision at the micro-cluster level):
-
-1. **Over-cluster with KMeans**
-   - Choose `n_micro`.
-   - Run KMeans on the **train** subset only.
-   - Each micro-cluster has a centroid, boundary points, and a majority label.
-
-2. **Build a micro-cluster graph**
-   - Nodes: micro-clusters.
-   - Edges: connect pairs whose centroid distance is below a quantile threshold `dist_quantile`.
-   - Edge features include centroid distance, boundary distance, and density-based features.
-
-3. **Micro-cluster node features**
-   - Centroid coordinates + size/radius/density summaries.
-
-4. **Transformer-based pair scorer**
-   - Transformer encoder processes node features.
-   - MLP predicts edge merge probability \(P(\text{merge})\) for each graph edge.
-   - Best epoch is selected by training performance.
-
-5. **Hierarchical merging**
-   - Greedy Union-Find merging along highest \(P(\text{merge})\) edges until reaching `k_target`.
-   - If the graph is too sparse, fallback merges are distance-based.
-
-6. **Assign labels to points**
-   - Train points map micro → macro clusters.
-   - Test points map to nearest effective micro-cluster then macro cluster.
-
-7. **Evaluation & visualization**
-   - External metrics: NMI / AMI / ARI / FMI / ACC (Hungarian)
-   - Internal metrics: Silhouette / Davies–Bouldin / Calinski–Harabasz
-   - Diagnostic plots are saved as **transparent PNG** under each run’s `figures/` folder.
+- **Statistical significance (Wilcoxon signed-rank, 20 datasets):** GOTHIC significantly outperforms all 10 core unsupervised baselines ($p \le 3.27 \times 10^{-4}$), all 3 granular-ball baselines ($p \le 4.91 \times 10^{-4}$), `Seeded-KMeans` ($p \le 6.98 \times 10^{-4}$), `NCA+KMeans` ($p \le 2.09 \times 10^{-3}$), and `Sup-PairMLP` ($p = 0.0398$ NMI / $0.0216$ ACC).
+- **CPU Scalability (`pendigits`, $N=10{,}992$):** Runs end-to-end in `50.94s` on CPU (vs. `>150s` timeouts for Spectral Clustering and Contrastive GNN).
 
 ---
 
-## Project structure (current)
+## Project Structure
 
 ```text
-gothic_project/
-  helper.py
-  dataset.py
-  loader.py
-
-  gothic_model.py
-
-  # Baseline models
-  kmeans_model.py
-  dbscan_model.py
-  hdbscan_model.py
-  insdpc_model.py
-  amd_dbscan_model.py
-  mdbscan_model.py
-  spectral_model.py
-  idec_model.py
-  gnn_model.py
-  gnn_contrastive_model.py
-
-  runner.py
-  run.sh
-  requirements.txt
-
-  datasets/
-    synthetic/
-    real/
-
-  outputs/
-    <model_name>/
-      synthetic/
-        <run_id>/
-          checkpoints/
-          figures/
-          <dataset>_results.txt
-      real/
-        <run_id>/
-          checkpoints/
-          figures/
-          <dataset>_results.txt
+GOTHIC/
+  helper.py, dataset.py, loader.py     # Dataset downloading/loading & metrics
+  gothic_model.py                      # GOTHIC Transformer merge-policy model (--min_knn, --prob_floor)
+  *_model.py                           # Unsupervised baseline models
+  runner.py, run.sh, ablation_study.py # Benchmark & ablation entry points
+  results_summary.csv                  # Consolidated 20-dataset summary CSV
+  datasets/                            # Synthetic & real datasets (20 total)
+  outputs/ & visualizations/           # Per-run metrics and transparent PNG figures
+  experiments/                         # Extended benchmark, robustness, statistical, and figure scripts
+    results/                           # Precomputed JSON summaries
+  paper content/
+    figures/                           # Manuscript figures
+    sn-article-template/               # Springer Nature LaTeX source & compiled 33-page PDF
 ```
-
-> Your `--out_dir` can point anywhere, but the recent convention is:
->
-> - `outputs/<model_name>/synthetic` for synthetic datasets
-> - `outputs/<model_name>/real` for real datasets
 
 ---
 
-## Installation
+## Extended Experiments & Manuscript Build
 
 ```bash
-pip install -r requirements.txt
+# Extended benchmarks & figures (Python 3.9+, pip install -r requirements.txt)
+python experiments/run_supervised_baselines.py
+python experiments/run_final_paper_experiments.py
+python experiments/generate_paper_figures.py
+python experiments/generate_upgrade_figures.py
+
+# Note: For Granular-Ball baselines (`experiments/run_new_gb_baselines.py`),
+# place upstream GBC / GBSC / GB-DP modules under `experiments/external_baselines/`.
+
+# Compile manuscript PDF
+cd "paper content/sn-article-template"
+pdflatex sn-article.tex && bibtex sn-article && pdflatex sn-article.tex && pdflatex sn-article.tex
 ```
-
-Python 3.9+ is expected (3.11 recommended).
-
----
-
-## `dataset.py` – downloading / generating datasets
-
-```bash
-python dataset.py                       # download/generate ALL supported datasets
-python dataset.py --datasets compound   # only Compound
-python dataset.py --datasets compound aggregation noisy_circles iris
-```
-
-Programmatic:
-
-```python
-from dataset import ensure_dataset_exists
-path = ensure_dataset_exists("compound")
-```
-
----
-
-## `runner.py` – benchmark entry point
-
-`runner.py` is the generic entry point that selects a model via `--model` and forwards the remaining CLI arguments.
-
-Example (synthetic / Compound):
-
-```bash
-python runner.py --model gothic --run_id compound_ID001 --dataset compound --seed 42 --train_fraction 0.8 --split_strategy balanced --n_micro 91 --kmeans_n_init 50 --kmeans_max_iter 500 --dist_quantile 0.3 --b_boundary 5 --d_model 32 --n_heads 4 --attn_hidden 64 --n_transformer_layers 2 --train_epochs 2000 --lr 0.001 --weight_decay 0.0001 --k_target 6 --data_root datasets --out_dir outputs/gothic/synthetic
-```
-
----
-
-## Outputs
-
-Each run writes:
-
-- `<out_dir>/<run_id>/<dataset>_results.txt` — metrics summary for train/test
-- `<out_dir>/<run_id>/figures/*.png` — transparent diagnostic figures
-- `<out_dir>/<run_id>/checkpoints/*` — saved model checkpoints (when applicable)
-
-Recent convention examples:
-
-```text
-outputs/gothic/real/wine_ID001/wine_results.txt
-outputs/gothic/real/wine_ID001/figures/wine_metric_acc.png
-```
-
----
-
-## Result summaries (`results_summary.csv`)
-
-Recent benchmark runs produce a consolidated CSV (example: `results_summary.csv`) containing:
-
-- dataset, model, run_id, seed
-- key hyperparameters (where applicable)
-- train/test metrics (NMI/AMI/ARI/FMI/ACC + internal metrics)
-
-Quick “best per dataset” snippet:
-
-```python
-import pandas as pd
-
-df = pd.read_csv("results_summary.csv")
-
-best = (
-    df.sort_values("test_acc", ascending=False)
-      .groupby("dataset", as_index=False)
-      .first()[["dataset", "model", "test_acc", "test_nmi", "test_ari"]]
-)
-
-print(best)
-```
-
----
-
-## Ablation studies (seeds + one-factor sweeps)
-
-To measure stability and sensitivity (confidence intervals, variance, plots), use an ablation script like `ablation_study.py`:
-
-- **Seed sweep:** same config across multiple seeds → mean/std/var + plots
-- **One-factor sweeps (seed fixed):** vary one hyperparameter at a time (e.g., `n_micro`, `dist_quantile`, Transformer depth)
-
-Typical usage:
-
-```bash
-python ablation_study.py                 # runs seed sweep + ablations (default)
-python ablation_study.py --only_seed_sweep
-python ablation_study.py --only_ablations
-python ablation_study.py --no_skip_existing
-```
-
-Outputs are saved under:
-
-```text
-<out_dir>/ABlationReports/<dataset>/<timestamp>/
-  seed_sweep_raw.csv
-  seed_sweep_stats.csv
-  ablations_raw.csv
-  plots/*.png   # transparent
-```
-
----
-
-## Reproducibility notes
-
-- `--seed` controls random seeds for Python / NumPy / (PyTorch when used).
-- Keep dataset + all CLI args + library versions fixed for exact reproducibility.
-- `--run_id` is intended as an experiment ID; use unique IDs per run to avoid overwriting outputs.

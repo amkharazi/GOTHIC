@@ -1,0 +1,27 @@
+dataset                = vehicle
+run_id                 = vehicle_ID001
+seed                   = 42
+split_strategy         = balanced
+train_fraction         = 0.8
+min_cluster_size       = 5
+min_samples            = 5
+cluster_selection_eps  = 0.0
+cluster_selection_meth = eom
+
+Train NMI              = 0.065727
+Train AMI              = 0.056994
+Train ARI              = 0.003145
+Train FMI              = 0.477407
+Train Silhouette       = 0.401942
+Train DB               = 1.425692
+Train CH               = 67.301094
+Train ACC              = 0.279173
+
+Test NMI               = 0.000000
+Test AMI               = 0.000000
+Test ARI               = 0.000000
+Test FMI               = 0.495826
+Test Silhouette        = nan
+Test DB                = nan
+Test CH                = nan
+Test ACC               = 0.260355

@@ -52,8 +52,8 @@ def load_dataset(name: str, base_dir: str = "datasets") -> Tuple[np.ndarray, np.
         y = data[:, 2].astype(int) - 1  # SIPU labels are 1..K
         return X, y
 
-    if name == "noisy_circles":
-        path = SYNTHETIC_DIR / "noisy_circles.csv"
+    if name in ("noisy_circles", "noisy_moons"):
+        path = SYNTHETIC_DIR / f"{name}.csv"
         data = np.loadtxt(path, delimiter=",", skiprows=1)
         X = data[:, :2]
         y = data[:, 2].astype(int)

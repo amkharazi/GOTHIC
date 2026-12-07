@@ -1,0 +1,38 @@
+dataset          = seeds
+model            = idec
+run_id           = seeds_ID001
+seed             = 42
+device           = cpu
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 3
+
+latent_dim       = 16
+hidden_dim       = 128
+dropout          = 0.0
+batch_size       = 256
+pretrain_epochs  = 100
+finetune_epochs  = 200
+lr               = 0.001
+weight_decay     = 0.0
+alpha            = 1.0
+gamma            = 1.0
+update_interval  = 10
+
+Train NMI        = 0.610813
+Train AMI        = 0.606423
+Train ARI        = 0.562981
+Train FMI        = 0.710898
+Train Sil(Z)     = 0.516833
+Train DB(Z)      = 0.620883
+Train CH(Z)      = 468.450697
+Train ACC        = 0.815476
+
+Test NMI         = 1.000000
+Test AMI         = 1.000000
+Test ARI         = 1.000000
+Test FMI         = 1.000000
+Test Sil(Z)      = 0.809067
+Test DB(Z)       = 0.281501
+Test CH(Z)       = 827.552136
+Test ACC         = 1.000000

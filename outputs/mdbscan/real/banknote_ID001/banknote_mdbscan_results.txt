@@ -1,0 +1,28 @@
+dataset          = banknote
+run_id           = banknote_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+eps_min          = 0.050000
+eps_max          = 1.000000
+n_levels         = 10
+min_samples      = 5
+chosen_eps       = 0.894444
+
+Train NMI        = 0.261753
+Train AMI        = 0.250080
+Train ARI        = 0.043219
+Train FMI        = 0.232646
+Train Silhouette = 0.139652
+Train DB         = 1.279518
+Train CH         = 54.915906
+Train ACC        = 0.186703
+
+Test NMI         = 0.258667
+Test AMI         = 0.236315
+Test ARI         = 0.045748
+Test FMI         = 0.271325
+Test Silhouette  = 0.067169
+Test DB          = 1.122096
+Test CH          = 54.407051
+Test ACC         = 0.237226

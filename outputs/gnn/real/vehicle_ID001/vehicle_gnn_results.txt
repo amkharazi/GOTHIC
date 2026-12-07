@@ -1,0 +1,37 @@
+dataset          = vehicle
+model            = gnn
+run_id           = vehicle_ID001
+seed             = 42
+device           = cpu
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 4
+
+knn_k            = 10
+hidden_dim       = 64
+embed_dim        = 16
+dropout          = 0.1
+lr               = 0.01
+weight_decay     = 0.0001
+epochs           = 200
+kmeans_n_init    = 50
+kmeans_max_iter  = 500
+metric_space     = Z
+
+Train NMI        = 0.057535
+Train AMI        = 0.052573
+Train ARI        = 0.022650
+Train FMI        = 0.298101
+Train Sil(Z)     = 0.312550
+Train DB(Z)      = 1.121206
+Train CH(Z)      = 388.229335
+Train ACC        = 0.304284
+
+Test NMI         = 0.492112
+Test AMI         = 0.487670
+Test ARI         = 0.400933
+Test FMI         = 0.635489
+Test Sil(Z)      = 0.583144
+Test DB(Z)       = 0.642373
+Test CH(Z)       = 339.992056
+Test ACC         = 0.502959

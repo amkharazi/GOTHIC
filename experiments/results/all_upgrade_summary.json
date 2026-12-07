@@ -1,0 +1,274 @@
+{
+  "fixed": {
+    "flame": {
+      "rand5_acc": 0.983,
+      "rand5_std": 0.016,
+      "rand5_ari": 0.933,
+      "bal_knn_acc": 1.0,
+      "bal_knn_ari": 1.0,
+      "bal_naive_acc": 1.0,
+      "bal_naive_ari": 1.0
+    },
+    "jain": {
+      "rand5_acc": 1.0,
+      "rand5_std": 0.0,
+      "rand5_ari": 1.0,
+      "bal_knn_acc": 1.0,
+      "bal_knn_ari": 1.0,
+      "bal_naive_acc": 1.0,
+      "bal_naive_ari": 1.0
+    },
+    "compound": {
+      "rand5_acc": 0.968,
+      "rand5_std": 0.017,
+      "rand5_ari": 0.942,
+      "bal_knn_acc": 1.0,
+      "bal_knn_ari": 1.0,
+      "bal_naive_acc": 1.0,
+      "bal_naive_ari": 1.0
+    },
+    "noisy_circles": {
+      "rand5_acc": 0.995,
+      "rand5_std": 0.004,
+      "rand5_ari": 0.98,
+      "bal_knn_acc": 1.0,
+      "bal_knn_ari": 1.0,
+      "bal_naive_acc": 1.0,
+      "bal_naive_ari": 1.0
+    },
+    "d31": {
+      "rand5_acc": 0.959,
+      "rand5_std": 0.015,
+      "rand5_ari": 0.92,
+      "bal_knn_acc": 1.0,
+      "bal_knn_ari": 1.0,
+      "bal_naive_acc": 1.0,
+      "bal_naive_ari": 1.0
+    },
+    "aggregation": {
+      "rand5_acc": 0.997,
+      "rand5_std": 0.003,
+      "rand5_ari": 0.994,
+      "bal_knn_acc": 1.0,
+      "bal_knn_ari": 1.0,
+      "bal_naive_acc": 1.0,
+      "bal_naive_ari": 1.0
+    },
+    "pathbased": {
+      "rand5_acc": 0.977,
+      "rand5_std": 0.013,
+      "rand5_ari": 0.93,
+      "bal_knn_acc": 0.867,
+      "bal_knn_ari": 0.644,
+      "bal_naive_acc": 0.867,
+      "bal_naive_ari": 0.644
+    },
+    "r15": {
+      "rand5_acc": 0.99,
+      "rand5_std": 0.006,
+      "rand5_ari": 0.98,
+      "bal_knn_acc": 1.0,
+      "bal_knn_ari": 1.0,
+      "bal_naive_acc": 1.0,
+      "bal_naive_ari": 1.0
+    },
+    "iris": {
+      "rand5_acc": 0.953,
+      "rand5_std": 0.016,
+      "rand5_ari": 0.862,
+      "bal_knn_acc": 1.0,
+      "bal_knn_ari": 1.0,
+      "bal_naive_acc": 1.0,
+      "bal_naive_ari": 1.0
+    },
+    "noisy_moons": {
+      "rand5_acc": 1.0,
+      "rand5_std": 0.0,
+      "rand5_ari": 1.0,
+      "bal_knn_acc": 1.0,
+      "bal_knn_ari": 1.0,
+      "bal_naive_acc": 1.0,
+      "bal_naive_ari": 1.0
+    },
+    "wine": {
+      "rand5_acc": 0.689,
+      "rand5_std": 0.073,
+      "rand5_ari": 0.317,
+      "bal_knn_acc": 0.778,
+      "bal_knn_ari": 0.586,
+      "bal_naive_acc": 0.778,
+      "bal_naive_ari": 0.586
+    },
+    "breast_cancer": {
+      "rand5_acc": 0.912,
+      "rand5_std": 0.036,
+      "rand5_ari": 0.682,
+      "bal_knn_acc": 0.912,
+      "bal_knn_ari": 0.671,
+      "bal_naive_acc": 0.628,
+      "bal_naive_ari": 0.0
+    },
+    "seeds": {
+      "rand5_acc": 0.857,
+      "rand5_std": 0.092,
+      "rand5_ari": 0.669,
+      "bal_knn_acc": 1.0,
+      "bal_knn_ari": 1.0,
+      "bal_naive_acc": 1.0,
+      "bal_naive_ari": 1.0
+    },
+    "ionosphere": {
+      "rand5_acc": 0.854,
+      "rand5_std": 0.052,
+      "rand5_ari": 0.441,
+      "bal_knn_acc": 0.957,
+      "bal_knn_ari": 0.832,
+      "bal_naive_acc": 0.643,
+      "bal_naive_ari": 0.0
+    },
+    "digits": {
+      "rand5_acc": 0.958,
+      "rand5_std": 0.016,
+      "rand5_ari": 0.912,
+      "bal_knn_acc": 0.897,
+      "bal_knn_ari": 0.881,
+      "bal_naive_acc": 0.897,
+      "bal_naive_ari": 0.881
+    },
+    "banknote": {
+      "rand5_acc": 0.991,
+      "rand5_std": 0.008,
+      "rand5_ari": 0.965,
+      "bal_knn_acc": 0.964,
+      "bal_knn_ari": 0.859,
+      "bal_naive_acc": 0.964,
+      "bal_naive_ari": 0.859
+    },
+    "olivetti_faces": {
+      "rand5_acc": 0.683,
+      "rand5_std": 0.038,
+      "rand5_ari": 0.406,
+      "bal_knn_acc": 0.725,
+      "bal_knn_ari": 0.507,
+      "bal_naive_acc": 0.75,
+      "bal_naive_ari": 0.524
+    },
+    "vehicle": {
+      "rand5_acc": 0.491,
+      "rand5_std": 0.049,
+      "rand5_ari": 0.186,
+      "bal_knn_acc": 0.586,
+      "bal_knn_ari": 0.306,
+      "bal_naive_acc": 0.627,
+      "bal_naive_ari": 0.386
+    },
+    "segment": {
+      "rand5_acc": 0.774,
+      "rand5_std": 0.038,
+      "rand5_ari": 0.626,
+      "bal_knn_acc": 0.775,
+      "bal_knn_ari": 0.656,
+      "bal_naive_acc": 0.143,
+      "bal_naive_ari": 0.0
+    },
+    "pendigits": {
+      "rand5_acc": 0.763,
+      "rand5_std": 0.063,
+      "rand5_ari": 0.664,
+      "bal_knn_acc": 0.732,
+      "bal_knn_ari": 0.654,
+      "bal_naive_acc": 0.667,
+      "bal_naive_ari": 0.626
+    }
+  },
+  "runtime": {
+    "compound": {
+      "N": 399,
+      "d": 2,
+      "gothic": "7.98s",
+      "kmeans": "0.04s",
+      "hdbscan": "3.62s",
+      "spectral": "3.72s",
+      "idec": "4.33s",
+      "cgnn": "4.38s",
+      "sup_mlp": "0.18s"
+    },
+    "jain": {
+      "N": 373,
+      "d": 2,
+      "gothic": "5.27s",
+      "kmeans": "0.02s",
+      "hdbscan": "3.57s",
+      "spectral": "3.78s",
+      "idec": "4.17s",
+      "cgnn": "4.73s",
+      "sup_mlp": "0.16s"
+    },
+    "wine": {
+      "N": 178,
+      "d": 13,
+      "gothic": "11.35s",
+      "kmeans": "0.02s",
+      "hdbscan": "3.52s",
+      "spectral": "3.62s",
+      "idec": "3.47s",
+      "cgnn": "4.12s",
+      "sup_mlp": "0.15s"
+    },
+    "breast_cancer": {
+      "N": 569,
+      "d": 30,
+      "gothic": "4.36s",
+      "kmeans": "0.02s",
+      "hdbscan": "3.58s",
+      "spectral": "3.82s",
+      "idec": "4.13s",
+      "cgnn": "5.03s",
+      "sup_mlp": "0.19s"
+    },
+    "digits": {
+      "N": 1797,
+      "d": 64,
+      "gothic": "21.75s",
+      "kmeans": "0.16s",
+      "hdbscan": "8.40s",
+      "spectral": ">150s",
+      "idec": "13.78s",
+      "cgnn": "71.88s",
+      "sup_mlp": "0.28s"
+    },
+    "olivetti_faces": {
+      "N": 400,
+      "d": 4096,
+      "gothic": "33.90s",
+      "kmeans": "94.91s",
+      "hdbscan": "7.69s",
+      "spectral": "9.95s",
+      "idec": "26.54s",
+      "cgnn": "30.97s",
+      "sup_mlp": "3.11s"
+    },
+    "segment": {
+      "N": 2310,
+      "d": 19,
+      "gothic": "31.84s",
+      "kmeans": "0.25s",
+      "hdbscan": "7.65s",
+      "spectral": ">150s",
+      "idec": "19.93s",
+      "cgnn": "102.59s",
+      "sup_mlp": "0.76s"
+    },
+    "pendigits": {
+      "N": 10992,
+      "d": 16,
+      "gothic": "50.94s",
+      "kmeans": "0.26s",
+      "hdbscan": "5.43s",
+      "spectral": ">150s",
+      "idec": "10.84s",
+      "cgnn": ">150s",
+      "sup_mlp": "2.71s"
+    }
+  }
+}

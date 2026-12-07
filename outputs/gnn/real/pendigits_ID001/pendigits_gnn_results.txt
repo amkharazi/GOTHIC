@@ -1,0 +1,37 @@
+dataset          = pendigits
+model            = gnn
+run_id           = pendigits_ID001
+seed             = 42
+device           = cpu
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 10
+
+knn_k            = 10
+hidden_dim       = 64
+embed_dim        = 16
+dropout          = 0.1
+lr               = 0.01
+weight_decay     = 0.0001
+epochs           = 200
+kmeans_n_init    = 50
+kmeans_max_iter  = 500
+metric_space     = Z
+
+Train NMI        = 0.380276
+Train AMI        = 0.378977
+Train ARI        = 0.218192
+Train FMI        = 0.314314
+Train Sil(Z)     = 0.151489
+Train DB(Z)      = 1.675934
+Train CH(Z)      = 759.248442
+Train ACC        = 0.419083
+
+Test NMI         = 0.568920
+Test AMI         = 0.565134
+Test ARI         = 0.376487
+Test FMI         = 0.462203
+Test Sil(Z)      = 0.226186
+Test DB(Z)       = 1.372331
+Test CH(Z)       = 269.080796
+Test ACC         = 0.571169

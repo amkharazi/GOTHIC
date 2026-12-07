@@ -1,0 +1,26 @@
+dataset          = vehicle
+run_id           = vehicle_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 4
+kmeans_n_init    = 50
+kmeans_max_iter  = 500
+
+Train NMI        = 0.148733
+Train AMI        = 0.144185
+Train ARI        = 0.089400
+Train FMI        = 0.358993
+Train Silhouette = 0.461238
+Train DB         = 0.673197
+Train CH         = 1566.042968
+Train ACC        = 0.426883
+
+Test NMI         = 0.504630
+Test AMI         = 0.496796
+Test ARI         = 0.398221
+Test FMI         = 0.598522
+Test Silhouette  = 0.528492
+Test DB          = 0.718501
+Test CH          = 1977.005539
+Test ACC         = 0.597633
