@@ -87,6 +87,8 @@ DEFAULT_KMEANS_N_INIT = 50
 DEFAULT_KMEANS_MAX_ITER = 500
 
 DEFAULT_DIST_QUANTILE = 0.3       # edges between centroids whose distance <= this quantile
+DEFAULT_MIN_KNN = 0               # 0 preserves quantile-only graph; >0 guarantees min-kNN connectivity
+DEFAULT_PROB_FLOOR = 0.0          # 0.0 preserves single-pass Union-Find; >0 enables two-stage confidence-first merging
 DEFAULT_B_BOUNDARY = 5            # number of boundary points per micro-cluster for border distances
 
 DEFAULT_D_MODEL = 32
@@ -151,6 +153,10 @@ def parse_args(argv=None):
     parser.add_argument("--kmeans_n_init", type=int, default=DEFAULT_KMEANS_N_INIT)
     parser.add_argument("--kmeans_max_iter", type=int, default=DEFAULT_KMEANS_MAX_ITER)
     parser.add_argument("--dist_quantile", type=float, default=DEFAULT_DIST_QUANTILE)
+    parser.add_argument("--min_knn", type=int, default=DEFAULT_MIN_KNN,
+                        help="Minimum symmetric kNN degree per micro-node (0 disables kNN floor).")
+    parser.add_argument("--prob_floor", type=float, default=DEFAULT_PROB_FLOOR,
+                        help="Confidence floor for stage-1 Union-Find merging (0.0 disables staging).")
     parser.add_argument("--b_boundary", type=int, default=DEFAULT_B_BOUNDARY)
 
     # Transformer
@@ -519,10 +525,12 @@ def build_edges_with_pair_features(
     micro_border_indices: List[np.ndarray],
     X_train_use: np.ndarray,
     dist_quantile: float = 0.3,
+    min_knn: int = 0,
 ) -> Tuple[np.ndarray, float, np.ndarray]:
     """
-    Build edges between micro-cluster centroids using a distance threshold,
-    compute pairwise features:
+    Build edges between micro-cluster centroids using a distance threshold
+    (optionally augmented with a symmetric min-kNN connectivity floor),
+    and compute pairwise features:
       - center_dist
       - border_min_dist (between boundary points)
       - log_density_diff
@@ -544,13 +552,24 @@ def build_edges_with_pair_features(
     dvals = D[iu]
     thresh = float(np.quantile(dvals, dist_quantile)) if len(dvals) else 0.0
 
+    selected = set()
+    for i, j in zip(iu[0], iu[1]):
+        if float(D[i, j]) <= thresh:
+            selected.add((int(i), int(j)))
+
+    if min_knn > 0 and K_eff > 1:
+        k_use = min(int(min_knn), K_eff - 1)
+        for i in range(K_eff):
+            nbrs = np.argsort(D[i])[1 : k_use + 1]
+            for j in nbrs:
+                a, b = min(i, int(j)), max(i, int(j))
+                selected.add((a, b))
+
     edge_list: List[Tuple[int, int]] = []
     pair_extra: List[Tuple[float, float, float, float, float]] = []
 
-    for i, j in zip(iu[0], iu[1]):
+    for (i, j) in sorted(selected):
         center_dist = float(D[i, j])
-        if center_dist > thresh:
-            continue
 
         idx_i = micro_border_indices[i]
         idx_j = micro_border_indices[j]
@@ -573,7 +592,7 @@ def build_edges_with_pair_features(
     edge_arr = np.array(edge_list, dtype=int) if edge_list else np.zeros((0, 2), dtype=int)
     extra_arr = np.array(pair_extra, dtype=np.float32) if pair_extra else np.zeros((0, 5), dtype=np.float32)
 
-    print(f"[INFO] Built {len(edge_arr)} edges with dist <= {thresh:.4f} (quantile={dist_quantile})")
+    print(f"[INFO] Built {len(edge_arr)} edges with dist <= {thresh:.4f} (quantile={dist_quantile}, min_knn={min_knn})")
     return edge_arr, thresh, extra_arr
 
 
@@ -815,6 +834,7 @@ def merge_micro_clusters_learned(
     model: PairTransformerNet,
     device: torch.device,
     k_target: int,
+    prob_floor: float = 0.0,
 ) -> np.ndarray:
     K_eff = micro_features.shape[0]
     uf = UnionFind(K_eff)
@@ -832,6 +852,13 @@ def merge_micro_clusters_learned(
         probs = torch.sigmoid(logits).cpu().numpy()
 
     order = np.argsort(-probs)
+    if prob_floor > 0.0:
+        for idx in order:
+            if probs[idx] < prob_floor or uf.set_count <= k_target:
+                break
+            i, j = edge_list[idx]
+            uf.union(int(i), int(j))
+
     for idx in order:
         i, j = edge_list[idx]
         if uf.set_count <= k_target:
@@ -971,6 +998,7 @@ def gothic_main(args=None) -> Dict[str, Any]:
         micro_border_indices=micro_border_indices,
         X_train_use=X_train_use,
         dist_quantile=args.dist_quantile,
+        min_knn=args.min_knn,
     )
 
     # Degree histogram
@@ -1074,6 +1102,7 @@ def gothic_main(args=None) -> Dict[str, Any]:
         model=model,
         device=device,
         k_target=k_target,
+        prob_floor=args.prob_floor,
     )
 
     # Step 7: Assign labels (in the same feature space used for clustering)

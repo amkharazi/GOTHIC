@@ -1,0 +1,38 @@
+dataset          = banknote
+model            = idec
+run_id           = banknote_ID001
+seed             = 42
+device           = cpu
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 2
+
+latent_dim       = 16
+hidden_dim       = 128
+dropout          = 0.0
+batch_size       = 256
+pretrain_epochs  = 100
+finetune_epochs  = 200
+lr               = 0.001
+weight_decay     = 0.0
+alpha            = 1.0
+gamma            = 1.0
+update_interval  = 10
+
+Train NMI        = 0.001877
+Train AMI        = 0.001209
+Train ARI        = -0.000431
+Train FMI        = 0.510698
+Train Sil(Z)     = 0.679109
+Train DB(Z)      = 0.456109
+Train CH(Z)      = 4105.344211
+Train ACC        = 0.514572
+
+Test NMI         = 0.012584
+Test AMI         = 0.009611
+Test ARI         = -0.004168
+Test FMI         = 0.568254
+Test Sil(Z)      = 0.716156
+Test DB(Z)       = 0.428997
+Test CH(Z)       = 1009.606970
+Test ACC         = 0.521898

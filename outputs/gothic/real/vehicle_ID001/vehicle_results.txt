@@ -1,0 +1,45 @@
+dataset          = vehicle
+run_id           = vehicle_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+
+reduce_dim       = none
+pca_trigger_dim  = 100
+pca_dim          = 64
+max_density_dim  = 64
+used_dim         = 18
+
+n_micro          = 30
+k_target         = 4
+kmeans_n_init    = 50
+kmeans_max_iter  = 500
+dist_quantile    = 0.4
+dist_thresh      = 158.3430633544922
+b_boundary       = 5
+
+d_model          = 32
+n_heads          = 4
+attn_hidden      = 64
+n_transformer_layers = 2
+train_epochs     = 2000
+lr               = 0.001
+weight_decay     = 0.0001
+
+Train NMI        = 0.206817
+Train AMI        = 0.202555
+Train ARI        = 0.175169
+Train FMI        = 0.421623
+Train Silhouette = 0.114884
+Train DB         = 1.334130
+Train CH         = 478.454077
+Train ACC        = 0.453471
+
+Test NMI         = 0.713874
+Test AMI         = 0.709587
+Test ARI         = 0.638003
+Test FMI         = 0.753492
+Test Silhouette  = 0.535856
+Test DB          = 1.902568
+Test CH          = 1143.505761
+Test ACC         = 0.739645

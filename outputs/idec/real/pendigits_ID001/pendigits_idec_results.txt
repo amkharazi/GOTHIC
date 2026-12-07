@@ -1,0 +1,38 @@
+dataset          = pendigits
+model            = idec
+run_id           = pendigits_ID001
+seed             = 42
+device           = cpu
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 10
+
+latent_dim       = 16
+hidden_dim       = 128
+dropout          = 0.0
+batch_size       = 256
+pretrain_epochs  = 100
+finetune_epochs  = 200
+lr               = 0.001
+weight_decay     = 0.0
+alpha            = 1.0
+gamma            = 1.0
+update_interval  = 10
+
+Train NMI        = 0.645275
+Train AMI        = 0.644554
+Train ARI        = 0.503943
+Train FMI        = 0.556991
+Train Sil(Z)     = 0.277363
+Train DB(Z)      = 1.408527
+Train CH(Z)      = 2116.973182
+Train ACC        = 0.704083
+
+Test NMI         = 0.793426
+Test AMI         = 0.791729
+Test ARI         = 0.708480
+Test FMI         = 0.738628
+Test Sil(Z)      = 0.414134
+Test DB(Z)       = 1.050926
+Test CH(Z)       = 1031.457520
+Test ACC         = 0.822647

@@ -1,0 +1,40 @@
+dataset          = seeds
+model            = gnn_contrastive
+run_id           = seeds_ID001
+seed             = 42
+device           = cpu
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 3
+
+knn_k            = 10
+hidden_dim       = 128
+embed_dim        = 64
+dropout          = 0.1
+epochs           = 300
+lr               = 0.001
+weight_decay     = 0.0001
+temperature      = 0.2
+edge_drop        = 0.2
+feat_drop        = 0.2
+kmeans_n_init    = 50
+kmeans_max_iter  = 500
+metric_space     = Z
+
+Train NMI        = 0.249012
+Train AMI        = 0.240427
+Train ARI        = 0.182208
+Train FMI        = 0.464922
+Train Sil(Z)     = 0.553713
+Train DB(Z)      = 0.614303
+Train CH(Z)      = 407.373725
+Train ACC        = 0.607143
+
+Test NMI         = 0.733680
+Test AMI         = 0.725671
+Test ARI         = 0.559140
+Test FMI         = 0.762948
+Test Sil(Z)      = 0.864452
+Test DB(Z)       = 0.190524
+Test CH(Z)       = 511.856126
+Test ACC         = 0.666667

@@ -34,7 +34,16 @@ import numpy as np
 # Ensure local imports work when run as a script
 sys.path.append(str(Path(__file__).resolve().parent))
 
-from sklearn.datasets import make_circles, load_breast_cancer, load_iris, load_wine, load_digits, fetch_olivetti_faces
+from sklearn.datasets import (
+    make_circles,
+    make_moons,
+    load_breast_cancer,
+    load_iris,
+    load_wine,
+    load_digits,
+    fetch_olivetti_faces,
+    fetch_openml,
+)
 
 SIPU_BASE_URL = "http://cs.joensuu.fi/sipu/datasets/"
 
@@ -51,9 +60,20 @@ SIPU_DATASETS = {
     "r15": "R15.txt",
 }
 
-REAL_DATASETS = {"breast_cancer", "iris", "wine", "digits", "olivetti_faces"}
+SYNTHETIC_GENERATED = {"noisy_circles", "noisy_moons"}
 
-SUPPORTED_DATASETS = set(SIPU_DATASETS.keys()) | {"noisy_circles"} | REAL_DATASETS
+OPENML_REAL_DATASETS = {
+    "seeds": 1499,
+    "banknote": 1462,
+    "segment": 36,
+    "ionosphere": 59,
+    "vehicle": 54,
+    "pendigits": 32,
+}
+
+REAL_DATASETS = {"breast_cancer", "iris", "wine", "digits", "olivetti_faces"} | set(OPENML_REAL_DATASETS.keys())
+
+SUPPORTED_DATASETS = set(SIPU_DATASETS.keys()) | SYNTHETIC_GENERATED | REAL_DATASETS
 
 
 def download_sipu_dataset(name: str, base_dir: Path = Path("datasets")) -> Path:
@@ -102,10 +122,29 @@ def generate_noisy_circles(base_dir: Path = Path("datasets")) -> Path:
     return out_path
 
 
+def generate_noisy_moons(base_dir: Path = Path("datasets")) -> Path:
+    """
+    Generate a 'noisy moons' dataset via sklearn.make_moons and save as CSV.
+    """
+    SYNTHETIC_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = SYNTHETIC_DIR / "noisy_moons.csv"
+
+    if out_path.exists():
+        print(f"[dataset] noisy_moons already present at {out_path}")
+        return out_path
+
+    print("[dataset] Generating noisy_moons via sklearn.make_moons ...")
+    X, y = make_moons(n_samples=1500, noise=0.06, random_state=42)
+    data = np.column_stack([X, y])
+    header = "x1,x2,label"
+    np.savetxt(out_path, data, delimiter=",", header=header, comments="")
+    print(f"[dataset] Saved noisy_moons to {out_path}")
+    return out_path
+
+
 def generate_real_dataset(name: str, base_dir: Path = Path("datasets")) -> Path:
     """
-    Use sklearn to materialize real datasets as CSV:
-      breast_cancer.csv, iris.csv, wine.csv in datasets/real.
+    Use sklearn/OpenML to materialize real datasets as CSV in datasets/real.
     """
     name = name.lower()
     if name not in REAL_DATASETS:
@@ -120,22 +159,37 @@ def generate_real_dataset(name: str, base_dir: Path = Path("datasets")) -> Path:
 
     if name == "breast_cancer":
         ds = load_breast_cancer()
+        X, y = ds.data, ds.target
     elif name == "iris":
         ds = load_iris()
+        X, y = ds.data, ds.target
     elif name == "wine":
         ds = load_wine()
+        X, y = ds.data, ds.target
     elif name == "digits":
         ds = load_digits()
+        X, y = ds.data, ds.target
     elif name == "olivetti_faces":
         ds = fetch_olivetti_faces()
+        X, y = ds.data, ds.target
+    elif name in OPENML_REAL_DATASETS:
+        did = OPENML_REAL_DATASETS[name]
+        print(f"[dataset] Fetching {name} from OpenML (data_id={did}) ...")
+        ds = fetch_openml(data_id=did, as_frame=False, parser="liac-arff")
+        X = np.asarray(ds.data, dtype=float)
+        _, y = np.unique(ds.target, return_inverse=True)
     else:
         raise ValueError(f"Unsupported real dataset: {name}")
 
-    X = ds.data
-    y = ds.target
     data = np.column_stack([X, y])
     # Feature names + label
-    feature_names = ds.feature_names if hasattr(ds, "feature_names") else [f"x{i}" for i in range(X.shape[1])]
+    feature_names = (
+        ds.feature_names
+        if hasattr(ds, "feature_names") and ds.feature_names is not None and len(ds.feature_names) == X.shape[1]
+        else [f"x{i}" for i in range(X.shape[1])]
+    )
+    # Sanitize feature names for CSV header
+    feature_names = [str(fn).replace(",", "_") for fn in feature_names]
     header = ",".join(list(feature_names) + ["label"])
     np.savetxt(out_path, data, delimiter=",", header=header, comments="")
     print(f"[dataset] Saved {name} to {out_path}")
@@ -155,6 +209,8 @@ def ensure_dataset_exists(name: str, base_dir: Path = Path("datasets")) -> Path:
         return download_sipu_dataset(name, base_dir=base_dir)
     elif name == "noisy_circles":
         return generate_noisy_circles(base_dir=base_dir)
+    elif name == "noisy_moons":
+        return generate_noisy_moons(base_dir=base_dir)
     elif name in REAL_DATASETS:
         return generate_real_dataset(name, base_dir=base_dir)
     else:

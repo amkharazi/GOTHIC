@@ -1,0 +1,26 @@
+dataset          = noisy_moons
+run_id           = noisy_moons_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 2
+kmeans_n_init    = 50
+kmeans_max_iter  = 500
+
+Train NMI        = 0.175807
+Train AMI        = 0.175311
+Train ARI        = 0.232971
+Train FMI        = 0.616185
+Train Silhouette = 0.484291
+Train DB         = 0.786374
+Train CH         = 1764.579068
+Train ACC        = 0.741667
+
+Test NMI         = 0.195477
+Test AMI         = 0.193525
+Test ARI         = 0.254228
+Test FMI         = 0.626698
+Test Silhouette  = 0.507815
+Test DB          = 0.752199
+Test CH          = 464.604865
+Test ACC         = 0.753333

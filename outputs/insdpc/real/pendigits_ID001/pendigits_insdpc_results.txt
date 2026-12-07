@@ -1,0 +1,25 @@
+dataset          = pendigits
+run_id           = pendigits_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+k_neighbors      = 30
+k_target         = 10
+
+Train NMI        = 0.673438
+Train AMI        = 0.672748
+Train ARI        = 0.441049
+Train FMI        = 0.521514
+Train Silhouette = 0.153334
+Train DB         = 1.655720
+Train CH         = 1151.915355
+Train ACC        = 0.583419
+
+Test NMI         = 0.778768
+Test AMI         = 0.776855
+Test ARI         = 0.563616
+Test FMI         = 0.629865
+Test Silhouette  = 0.269425
+Test DB          = 1.318038
+Test CH          = 435.648257
+Test ACC         = 0.684857

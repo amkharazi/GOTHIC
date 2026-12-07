@@ -1,0 +1,27 @@
+dataset                = pendigits
+run_id                 = pendigits_ID001
+seed                   = 42
+split_strategy         = balanced
+train_fraction         = 0.8
+min_cluster_size       = 5
+min_samples            = 5
+cluster_selection_eps  = 0.0
+cluster_selection_meth = eom
+
+Train NMI              = 0.721342
+Train AMI              = 0.719259
+Train ARI              = 0.538338
+Train FMI              = 0.585669
+Train Silhouette       = 0.066615
+Train DB               = 1.510981
+Train CH               = 405.376472
+Train ACC              = 0.690436
+
+Test NMI               = 0.874907
+Test AMI               = 0.872526
+Test ARI               = 0.821620
+Test FMI               = 0.840413
+Test Silhouette        = 0.365184
+Test DB                = 1.164359
+Test CH                = 440.426526
+Test ACC               = 0.832196

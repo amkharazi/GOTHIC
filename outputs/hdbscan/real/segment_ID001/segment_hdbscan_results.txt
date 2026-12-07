@@ -1,0 +1,27 @@
+dataset                = segment
+run_id                 = segment_ID001
+seed                   = 42
+split_strategy         = balanced
+train_fraction         = 0.8
+min_cluster_size       = 5
+min_samples            = 5
+cluster_selection_eps  = 0.0
+cluster_selection_meth = eom
+
+Train NMI              = 0.344654
+Train AMI              = 0.342874
+Train ARI              = 0.104117
+Train FMI              = 0.426978
+Train Silhouette       = 0.470018
+Train DB               = 1.189931
+Train CH               = 617.788532
+Train ACC              = 0.297078
+
+Test NMI               = 0.348142
+Test AMI               = 0.344447
+Test ARI               = 0.101365
+Test FMI               = 0.432271
+Test Silhouette        = 0.537237
+Test DB                = 0.554083
+Test CH                = 408.590495
+Test ACC               = 0.285714

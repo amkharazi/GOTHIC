@@ -1,0 +1,38 @@
+dataset          = vehicle
+model            = idec
+run_id           = vehicle_ID001
+seed             = 42
+device           = cpu
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 4
+
+latent_dim       = 16
+hidden_dim       = 128
+dropout          = 0.0
+batch_size       = 256
+pretrain_epochs  = 100
+finetune_epochs  = 200
+lr               = 0.001
+weight_decay     = 0.0
+alpha            = 1.0
+gamma            = 1.0
+update_interval  = 10
+
+Train NMI        = 0.163026
+Train AMI        = 0.158468
+Train ARI        = 0.096303
+Train FMI        = 0.376031
+Train Sil(Z)     = 0.511402
+Train DB(Z)      = 0.602384
+Train CH(Z)      = 1732.287310
+Train ACC        = 0.435746
+
+Test NMI         = 0.493850
+Test AMI         = 0.484478
+Test ARI         = 0.379415
+Test FMI         = 0.618694
+Test Sil(Z)      = 0.713442
+Test DB(Z)       = 0.267853
+Test CH(Z)       = 2069.837012
+Test ACC         = 0.491124

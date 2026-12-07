@@ -1,0 +1,45 @@
+dataset          = pendigits
+run_id           = pendigits_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+
+reduce_dim       = none
+pca_trigger_dim  = 100
+pca_dim          = 64
+max_density_dim  = 64
+used_dim         = 16
+
+n_micro          = 120
+k_target         = 10
+kmeans_n_init    = 50
+kmeans_max_iter  = 500
+dist_quantile    = 0.4
+dist_thresh      = 156.30624389648438
+b_boundary       = 5
+
+d_model          = 32
+n_heads          = 4
+attn_hidden      = 64
+n_transformer_layers = 4
+train_epochs     = 2000
+lr               = 0.001
+weight_decay     = 0.0001
+
+Train NMI        = 0.892293
+Train AMI        = 0.892075
+Train ARI        = 0.850974
+Train FMI        = 0.866357
+Train Silhouette = 0.202196
+Train DB         = 1.879070
+Train CH         = 1390.775779
+Train ACC        = 0.921642
+
+Test NMI         = 0.964792
+Test AMI         = 0.964504
+Test ARI         = 0.933928
+Test FMI         = 0.940678
+Test Silhouette  = 0.413650
+Test DB          = 1.163734
+Test CH          = 815.911623
+Test ACC         = 0.962256

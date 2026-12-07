@@ -1,0 +1,40 @@
+dataset          = noisy_moons
+model            = gnn_contrastive
+run_id           = noisy_moons_ID001
+seed             = 42
+device           = cpu
+split_strategy   = balanced
+train_fraction   = 0.8
+k_target         = 2
+
+knn_k            = 10
+hidden_dim       = 128
+embed_dim        = 64
+dropout          = 0.1
+epochs           = 300
+lr               = 0.001
+weight_decay     = 0.0001
+temperature      = 0.2
+edge_drop        = 0.2
+feat_drop        = 0.2
+kmeans_n_init    = 50
+kmeans_max_iter  = 500
+metric_space     = Z
+
+Train NMI        = 0.263661
+Train AMI        = 0.263140
+Train ARI        = 0.146503
+Train FMI        = 0.649478
+Train Sil(Z)     = 0.361454
+Train DB(Z)      = 1.082829
+Train CH(Z)      = 430.433088
+Train ACC        = 0.691667
+
+Test NMI         = 0.315321
+Test AMI         = 0.313449
+Test ARI         = 0.209728
+Test FMI         = 0.659371
+Test Sil(Z)      = 0.421705
+Test DB(Z)       = 0.959658
+Test CH(Z)       = 172.509999
+Test ACC         = 0.730000

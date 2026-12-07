@@ -1,0 +1,45 @@
+dataset          = segment
+run_id           = segment_ID001
+seed             = 42
+split_strategy   = balanced
+train_fraction   = 0.8
+
+reduce_dim       = none
+pca_trigger_dim  = 100
+pca_dim          = 64
+max_density_dim  = 64
+used_dim         = 19
+
+n_micro          = 60
+k_target         = 7
+kmeans_n_init    = 50
+kmeans_max_iter  = 500
+dist_quantile    = 0.8
+dist_thresh      = 653.4959106445312
+b_boundary       = 5
+
+d_model          = 32
+n_heads          = 4
+attn_hidden      = 64
+n_transformer_layers = 2
+train_epochs     = 2000
+lr               = 0.001
+weight_decay     = 0.0001
+
+Train NMI        = 0.694751
+Train AMI        = 0.693203
+Train ARI        = 0.635682
+Train FMI        = 0.687928
+Train Silhouette = 0.191344
+Train DB         = 1.755544
+Train CH         = 310.321254
+Train ACC        = 0.799784
+
+Test NMI         = 0.793195
+Test AMI         = 0.788632
+Test ARI         = 0.666782
+Test FMI         = 0.721348
+Test Silhouette  = 0.369797
+Test DB          = 1.075357
+Test CH          = 320.722366
+Test ACC         = 0.805195
