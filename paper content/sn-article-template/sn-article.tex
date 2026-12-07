@@ -1,0 +1,1205 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove �Numbered� in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+%%%%
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}      % for [H] if you want hard placement
+\usepackage{placeins}   % for \FloatBarrier
+\usepackage{subcaption}
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[GOTHIC: Graph-Overclustered Transformer-based Clustering]{GOTHIC: Graph-Overclustered Transformer-based Hierarchical Integrated Clustering}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+\author[1]{\fnm{Amir Mohammad} \sur{Kharazi}}\email{am.Kharazi@modares.ac.ir}
+
+\author[1]{\fnm{Hossein} \sur{Eyvazi}}\email{eyvazi\_hoseyn@modares.ac.ir}
+
+\author[1]{\fnm{Maedeh Sadat} \sur{Tahaei}}\email{tahaei@iust.ac.ir}
+
+
+\affil[1]{\orgdiv{SIML Lab, Artificial Intelligence Group, Department of Computer Engineering}, \orgname{Iran University of Science and Technology (IUST)}, \orgaddress{\city{Tehran}, \country{Iran}}}
+
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{Clustering becomes unreliable when cluster identity is defined by global connectivity, non-convex geometry, and locally varying density, where centroid-based objectives and purely local linkage heuristics can produce systematic splits, merges, or strong sensitivity to tuning. We present \textbf{GOTHIC}, a label-guided hierarchical clustering framework that bridges over-clustering and supervised merge-policy learning. GOTHIC first over-partitions the data into compact micro-clusters, constructs a sparse graph capturing neighborhood structure at the micro level, and then trains an attention-based merge scorer using pairwise same-cluster targets derived from training-split labels, while performing hierarchical merging and test-time clustering without labels. The scorer evaluates candidate merges under global context by combining complementary cues from centroid geometry, boundary interactions between neighboring micro-clusters, and density-aware statistics, enabling merge decisions that are both locally informed and globally consistent. Unlike standard classifiers, GOTHIC does not predict class identities and learns a class-agnostic pairwise linkage policy that generalizes to arbitrary target cluster counts via Union-Find merging. Across $20$ synthetic and real benchmarks, GOTHIC achieves substantially stronger agreement with ground-truth partitions than classical and neural unsupervised baselines, and remains effective even when only $10\%$--$25\%$ of training samples are labeled.}
+
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+
+\keywords{Clustering, Hierarchical clustering, Graph-based learning, Attention models, Over-clustering, Density-aware features}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+\section{Introduction}
+\label{sec:introduction}
+
+Clustering partitions data into coherent groups for exploratory analysis, summarization, and downstream representation learning~\cite{jain1999clusteringreview,jain2010clustering50,xu2005survey}. Classical methods trade off inductive bias and scalability: centroid objectives such as $k$-means~\cite{macqueen1967kmeans,lloyd1982least,arthur2007kmeanspp} and EM mixtures~\cite{dempster1977em,bishop2006prml} favor convex blobs; agglomerative linkage~\cite{ward1963hierarchical} provides hierarchy at quadratic cost; density-based algorithms~\cite{ester1996dbscan,ankerst1999optics,campello2013hdbscan,mcinness2017hdbscan} recover non-convex manifolds but are sensitive to density thresholds under varying scales; and spectral methods~\cite{shi2000normalizedcuts,ng2002spectral,vonluxburg2007spectral} rely on well-calibrated pairwise affinities.
+
+To balance accuracy and scalability, a long-standing strategy compresses samples into compact micro-clusters (or granular balls) and restricts merging to sparse neighborhoods—as in BIRCH, CURE, ROCK, fast exact PNN~\cite{zhang1996birch,guha1998cure,guha1999rock,franti2000pnn,sculley2010mbkmeans}, Chameleon, and MST split-and-merge~\cite{karypis1999chameleon,zhong2011mst}. However, hand-crafted analytical merge criteria (distortion increments, single linkage, or fixed shared-neighbor rules) remain brittle along narrow bridges, overlapping boundaries, and multi-scale manifolds. Meanwhile, deep clustering~\cite{xie2016dec,caron2018deepcluster,ji2019iic,vangansbeke2020scan}, self-supervised representation learning~\cite{chen2020simclr,he2020moco,caron2020swav}, and attention architectures~\cite{vaswani2017attention,dosovitskiy2021vit,velickovic2018gat,kipf2017gcn} demonstrate the power of data-driven relational scoring over fixed metrics.
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.95\textwidth]{../figures/GOTHIC-MAIN1.png}
+	\caption{\textbf{GOTHIC overview.} The training split is over-partitioned into $k$-means micro-clusters and connected via a sparse graph. Node descriptors are encoded by a Transformer, and candidate edges are scored by an FFN to predict merge probabilities $p_{ij}$ (denoted $\rho_{i,j}$), guiding greedy Union-Find merging to $K_{\mathrm{target}}$ clusters.}
+	\label{fig:gothic-main}
+\end{figure*}
+
+We propose \textbf{GOTHIC} (Graph-Overclustered Transformer-based Hierarchical Integrated Clustering), which recasts clustering as \emph{learned micro-cluster merging} (Fig.~\ref{fig:gothic-main}). After over-clustering $\mathcal{D}_{\mathrm{tr}}$ into $k$-means micro-clusters~\cite{macqueen1967kmeans,lloyd1982least} connected by a sparse neighborhood graph, GOTHIC trains a Transformer encoder~\cite{vaswani2017attention} and pairwise FFN using binary same-cluster edge targets derived from training-split labels. Crucially, unlike standard unsupervised heuristics, GOTHIC learns a \emph{supervised merge policy} during training; yet unlike closed-set classifiers, it has no $C$-way classification head, remains invariant to label permutations, and performs test-time inference and greedy Union-Find merging~\cite{tarjan1975unionfind} down to arbitrary $K_{\mathrm{target}}$ completely without labels.
+
+\noindent Our main contributions are:
+\begin{itemize}
+	\item \textbf{Micro-cluster graph formulation:} over-partitioning into locally coherent micro-nodes connected by a sparse graph reduces candidate merges from point-wise $\mathcal{O}(N^2)$ to compact $\mathcal{O}(K_{\mathrm{eff}}^2)$.
+	\item \textbf{Context-aware Transformer merge scorer:} self-attention contextualizes node descriptors across the micro-graph and combines incident node embeddings with center, boundary-shell, and density-compatibility edge features.
+	\item \textbf{Controllable hierarchical merging \& stabilization:} greedy Union-Find reaches any target $K_{\mathrm{target}}$, while an optional $k_{\min}$ connectivity floor and confidence-first merge pass stabilize performance under a single shared hyperparameter rule.
+\end{itemize}
+
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} details GOTHIC, Section~\ref{sec:experiments} presents our empirical evaluation across $20$ benchmarks, and Section~\ref{sec:conclusion} concludes.
+
+\section{Related Work}
+\label{sec:related}
+
+GOTHIC connects four clustering directions: micro-level summarization, sparse graph partitioning, deep representation learning, and attention-based edge scoring.
+
+\noindent\textbf{Classical clustering, micro-clusters, and split-and-merge graphs:}
+Centroid-based partitioning~\cite{macqueen1967kmeans,lloyd1982least,arthur2007kmeanspp}, hierarchical agglomeration~\cite{ward1963hierarchical,sibson1973slink,mullner2013fastcluster}, density-based methods~\cite{ester1996dbscan,ankerst1999optics,campello2013hdbscan,mcinness2017hdbscan}, and EM mixtures~\cite{dempster1977em,bishop2006prml} form the classical foundation of clustering. To scale hierarchical merging and handle non-convex geometries, summary pipelines such as BIRCH, CURE, ROCK, Mini-Batch $k$-Means~\cite{zhang1996birch,guha1998cure,guha1999rock,sculley2010mbkmeans}, and fast Pairwise Nearest Neighbor (PNN) clustering~\cite{franti2000pnn} over-partition data into compact micro-clusters and merge local representatives using analytical distortion or linkage criteria. Graph-guided split-and-merge algorithms further restrict candidate merges to sparse graph neighborhoods---notably Chameleon~\cite{karypis1999chameleon} ($k$NN relative interconnectivity and closeness), MST-based split-and-merge~\cite{zhong2011mst}, and HyEMST~\cite{eyvazi2026hyemst}---aided in high dimensions by ANN indices~\cite{dong2011nndescent,malkov2020hnsw,johnson2017billion}. Recently, \emph{granular-ball computing} partitions data into adaptive hyperspheres and merges or clusters directly at the ball level: \emph{GBC}~\cite{xia2022gbc}, \emph{GBSC}~\cite{xie2023gbsc}, \emph{GB-DP}~\cite{cheng2023gbdp}, and \emph{SAGBC}~\cite{wang2026sagbc}. GOTHIC extends this micro-cluster and graph-guided split-and-merge lineage, but replaces fixed analytical distortion increments, MST heuristics, and hand-crafted ball radii/spectral rules with a self-attention encoder and a learned pairwise merge scorer over centroid, boundary-shell, and density-compatibility features.
+
+\noindent\textbf{Graph partitioning, spectral clustering, and community detection:}
+Graph-based formulations recover non-convex partitions via normalized cuts and Laplacian embeddings~\cite{shi2000normalizedcuts,ng2002spectral,vonluxburg2007spectral,belkin2003laplacian,zelnik2004selftuning}, while community detection optimizes modularity, flow compression, or label propagation~\cite{newman2006modularity,blondel2008louvain,traag2019leiden,rosvall2008infomap,raghavan2007labelprop} and increasingly integrates neural graph encoders~\cite{tsitsulin2023dmon,desilva2025tascom,salehi2025dmondpr}. Rather than solving a single global cut objective over raw points, GOTHIC learns local merge probabilities on a sparse micro-cluster graph and executes hierarchical Union-Find merging.
+
+\noindent\textbf{Representation learning for clustering:}
+Deep clustering jointly optimizes latent embeddings and cluster assignments~\cite{xie2016dec,yang2017dcn,guo2017dcec} or leverages iterative pseudo-labeling~\cite{caron2018deepcluster,ji2019iic,vangansbeke2020scan}, while self-supervised frameworks~\cite{chen2020simclr,he2020moco,caron2020swav,grill2020byol,chen2021simsiam,bardes2022vicreg,caron2021dino} and recent 2025 deep clustering models~\cite{shaheena2025rdc,cheng2025gradualcd} strengthen feature separability. GOTHIC is orthogonal to feature pretraining: given raw or learned embeddings, it focuses on learning how to merge micro-clusters under sparse graph constraints.
+
+\noindent\textbf{Graph representation learning and attention:}
+Random-walk and autoencoder graph embeddings~\cite{perozzi2014deepwalk,grover2016node2vec,tang2015line,kipf2016vgae}, message-passing GNNs~\cite{kipf2017gcn,hamilton2017graphsage,xu2019gin,velickovic2018gat}, hybrid density-MST merging~\cite{eyvazi2026hyemst}, and Graph Transformers~\cite{ying2021graphormer,rampasek2022gps,yuan2025graphtransformersurvey,bao2025homomorphismcounts,stoll2025gdt} produce contextualized node representations for downstream edge prediction. GOTHIC adapts global self-attention to unordered micro-cluster tokens and scores candidate edges jointly from paired Transformer embeddings and geometric/density edge descriptors before greedy Union-Find agglomeration~\cite{tarjan1975unionfind}.
+
+\section{GOTHIC}
+\label{sec:method}
+
+\textbf{GOTHIC} formulates clustering as \emph{micro-cluster merging}: (i) over-partition training data into $K$ compact micro-clusters, (ii) construct a sparse micro-cluster graph, (iii) score candidate edges with a Transformer encoder~\cite{vaswani2017attention} and pair MLP, and (iv) greedily merge micro-clusters via Union-Find~\cite{tarjan1975unionfind} until $K_{\mathrm{target}}$ clusters remain.
+
+Let the dataset be
+\begin{align}
+	\mathcal{D}=\{(\mathbf{x}_n, y_n)\}_{n=1}^{N}, \qquad \mathbf{x}_n\in\mathbb{R}^{d}.
+	\label{eq:data}
+\end{align}
+GOTHIC uses ground-truth labels on $\mathcal{D}_{\mathrm{tr}}$ solely to supervise pairwise merge targets (zero test labels are accessed at inference). Rather than unsupervised label-free clustering, GOTHIC performs \emph{supervised merge-policy learning for hierarchical clustering}: it never predicts class indices and remains permutation-invariant over class IDs. We form $(\mathcal{D}_{\mathrm{tr}},\mathcal{D}_{\mathrm{te}})$ via either a standard random split or an optional class-wise \emph{density-balanced split}. Because random splits can over-represent dense interior points and under-expose boundary transitions where hierarchical merge errors occur, the density-balanced option computes a local within-class $k$-NN density proxy ($k=\min(k_{\max},n_c-1)$),
+\begin{align}
+	\widehat{\rho}(\mathbf{x}_i)=\frac{1}{\varepsilon+\frac{1}{k}\sum_{j=1}^{k}\lVert \mathbf{x}_i-\mathbf{x}_{\pi_j(i)}\rVert_2},
+	\label{eq:densityproxy}
+\end{align}
+where $\pi_j(i)$ indexes the $j$-th same-class neighbor of $\mathbf{x}_i$ and $\varepsilon>0$ ensures stability, and assigns the densest class-wise fraction to $\mathcal{D}_{\mathrm{te}}$ while retaining more boundary points in $\mathcal{D}_{\mathrm{tr}}$. Crucially, this split preserves class proportions, introduces no test-data leakage, and operates identically to random splits at label-free test time.
+
+\subsection{Over-clustering into micro-clusters}
+
+GOTHIC partitions $\mathcal{D}_{\mathrm{tr}}$ with $K$-means~\cite{macqueen1967kmeans,lloyd1982least} into $K$ micro-clusters $\{\mathcal{C}_m\}_{m=1}^{K}$ ($K>K_{\mathrm{target}}$):
+\begin{align}
+	\min_{\{\boldsymbol{\mu}_m\}_{m=1}^{K}}\sum_{m=1}^{K}\sum_{\mathbf{x}_i\in\mathcal{C}_m}\lVert \mathbf{x}_i-\boldsymbol{\mu}_m\rVert_2^2,
+	\label{eq:kmeans}
+\end{align}
+with centroids
+\begin{align}
+	\boldsymbol{\mu}_m=\frac{1}{|\mathcal{C}_m|}\sum_{\mathbf{x}_i\in\mathcal{C}_m}\mathbf{x}_i.
+	\label{eq:centroid}
+\end{align}
+For each non-empty micro-cluster $\mathcal{C}_m$, we summarize local scale and shape dispersion via point-to-centroid radii:
+\begin{align}
+	r_{m,i}=\lVert \mathbf{x}_i-\boldsymbol{\mu}_m\rVert_2,\qquad
+	\overline{r}_m=\frac{1}{|\mathcal{C}_m|}\sum_{\mathbf{x}_i\in\mathcal{C}_m} r_{m,i},\qquad
+	\sigma_{r,m}=\mathrm{Std}\big(\{r_{m,i}\}\big).
+	\label{eq:radii}
+\end{align}
+We then compute a log-stabilized density proxy
+\begin{align}
+	\rho_m=\frac{|\mathcal{C}_m|}{(\overline{r}_m)^{d}+\varepsilon},\qquad
+	\ell_m=\log(1+\rho_m),
+	\label{eq:microdensity}
+\end{align}
+evaluated numerically in log-space as $\ell_m = \log(1+\exp(\log|\mathcal{C}_m| - d_{\mathrm{eff}}\log\max(\overline{r}_m,\varepsilon)))$ with $d_{\mathrm{eff}}=\min(d, 64)$ to avoid high-dimensional overflow. Concatenating the centroid with these four scalar statistics yields each node feature vector:
+\begin{align}
+	\mathbf{f}_m=\Big[\ \boldsymbol{\mu}_m;\ \log(1+|\mathcal{C}_m|);\ \overline{r}_m;\ \sigma_{r,m};\ \ell_m\ \Big]\in\mathbb{R}^{d+4}.
+	\label{eq:nodefeat}
+\end{align}
+To capture outer-shell proximity exclusively from $\mathcal{D}_{\mathrm{tr}}$, we also retain the $b$ most distant training members of each micro-cluster as boundary representatives:
+\begin{align}
+	\mathcal{B}_m=\operatorname{Top}\text{-}b\Big(\{(\mathbf{x}_i,r_{m,i}) : \mathbf{x}_i\in\mathcal{C}_m\}\Big).
+	\label{eq:boundary}
+\end{align}
+
+\subsection{Micro-cluster graph construction}
+Let $K_{\mathrm{eff}}$ be the number of non-empty micro-clusters. From pairwise centroid distances
+\begin{align}
+	D_{ij}=\lVert \boldsymbol{\mu}_i-\boldsymbol{\mu}_j\rVert_2,
+	\label{eq:centdist}
+\end{align}
+we set a data-adaptive threshold using the $q$-quantile:
+\begin{align}
+	\tau=\operatorname{Quantile}_{q}\!\left(\left\{D_{ij}:1\le i<j\le K_{\mathrm{eff}}\right\}\right), \qquad q\in(0,1),
+	\label{eq:tau}
+\end{align}
+defining the sparse undirected candidate edge set
+\begin{align}
+	\mathcal{E}=\left\{(i,j)\;:\;1\le i<j\le K_{\mathrm{eff}},\ \ D_{ij}\le \tau\right\}.
+	\label{eq:edges}
+\end{align}
+An optional symmetric $k_{\min}$-NN floor ($\mathcal{E} \cup \mathcal{E}_{k\text{-NN}}$, via \texttt{--min\_knn}) prevents sparse boundary nodes from becoming isolated on multi-scale datasets. For each $(i,j)\in\mathcal{E}$, we compute boundary-shell proximity
+\begin{align}
+	D^{\mathrm{bd}}_{ij}=\min_{\mathbf{p}\in\mathcal{B}_i,\ \mathbf{q}\in\mathcal{B}_j}\ \lVert \mathbf{p}-\mathbf{q}\rVert_2,
+	\label{eq:bddist}
+\end{align}
+and combine centroid distance, boundary distance, and density compatibility into a 5D edge feature vector:
+\begin{align}
+	\mathbf{e}_{ij}=\Big[\ D_{ij},\ D^{\mathrm{bd}}_{ij},\ |\ell_i-\ell_j|,\ \ell_i,\ \ell_j\ \Big]\in\mathbb{R}^{5},
+	\label{eq:edgefeat}
+\end{align}
+where $\ell_i$ is defined in Eq.~(\ref{eq:microdensity}); $|\ell_i-\ell_j|$ flags density discontinuities at boundaries while $(\ell_i,\ell_j)$ indicate the local density regime.
+
+\subsection{Transformer pair scorer}
+Treating $\{\mathbf{f}_m\}_{m=1}^{K_{\mathrm{eff}}}$ as an unordered set of micro-cluster tokens (analogous to ViT patches~\cite{dosovitskiy2021vit}, without \texttt{[CLS]} or positional embeddings since spatial geometry is encoded explicitly), a linear layer projects nodes to dimension $d_{\mathrm{model}}$:
+\begin{align}
+	\mathbb{R}^{K_{\mathrm{eff}}\times d_{\mathrm{model}}} \ni \mathbf{H}^{(0)}=\mathbf{F}\mathbf{W}_{\mathrm{in}}+\mathbf{1}\mathbf{b}_{\mathrm{in}}^\top,\qquad
+	\mathbf{F}=\begin{bmatrix}\mathbf{f}_1^\top\\ \vdots\\ \mathbf{f}_{K_{\mathrm{eff}}}^\top\end{bmatrix}\in\mathbb{R}^{K_{\mathrm{eff}}\times(d+4)},
+	\label{eq:proj}
+\end{align}
+and an $L$-layer Transformer encoder computes global contextual embeddings:
+\begin{align}
+	\mathbf{H}=\operatorname{Enc}_{\theta}(\mathbf{H}^{(0)})\in\mathbb{R}^{K_{\mathrm{eff}}\times d_{\mathrm{model}}}.
+	\label{eq:enc}
+\end{align}
+For encoder layer $\ell$, queries, keys, and values are projected from $\mathbf{H}^{(\ell-1)}$ as
+\begin{align}
+	\mathbf{Q}=\mathbf{H}^{(\ell-1)}\mathbf{W}_Q,\qquad
+	\mathbf{K}=\mathbf{H}^{(\ell-1)}\mathbf{W}_K,\qquad
+	\mathbf{V}=\mathbf{H}^{(\ell-1)}\mathbf{W}_V,
+	\label{eq:qkv}
+\end{align}
+and each attention head $t\in\{1,\ldots,h\}$ with $d_h=d_{\mathrm{model}}/h$ computes
+\begin{align}
+	\mathbf{A}^{(t)}=\operatorname{softmax}\!\left(\frac{\mathbf{Q}^{(t)}(\mathbf{K}^{(t)})^\top}{\sqrt{d_h}}\right)\in\mathbb{R}^{K_{\mathrm{eff}}\times K_{\mathrm{eff}}},
+	\label{eq:attn_weights}
+\end{align}
+\begin{align}
+	\mathbf{O}^{(t)}=\mathbf{A}^{(t)}\mathbf{V}^{(t)}\in\mathbb{R}^{K_{\mathrm{eff}}\times d_h},
+	\label{eq:attn_out}
+\end{align}
+yielding $\mathcal{O}(K_{\mathrm{eff}}^2)$ complexity in the compact micro-node count before concatenating heads and applying a position-wise FFN with expansion ratio $r_{\mathrm{mlp}}$:
+\begin{align}
+	\operatorname{FFN}(\mathbf{u})=\mathbf{W}_2\,\sigma(\mathbf{W}_1\mathbf{u}+\mathbf{b}_1)+\mathbf{b}_2.
+	\label{eq:ffn}
+\end{align}
+Each candidate edge $(i,j)\in\mathcal{E}$ (canonical order $i<j$) is represented by combining contextual node embeddings with symmetric interaction terms and $\mathbf{e}_{ij}$ (Eq.~(\ref{eq:edgefeat})):
+\begin{align}
+	\mathbf{z}_{ij}=\Big[\ \mathbf{h}_i;\ \mathbf{h}_j;\ |\mathbf{h}_i-\mathbf{h}_j|;\ \mathbf{h}_i\odot\mathbf{h}_j;\ \mathbf{e}_{ij}\ \Big]\in\mathbb{R}^{(4d_{\mathrm{model}}+5)},
+	\label{eq:pairrep}
+\end{align}
+and scored via a two-layer MLP with parameters $\phi$:
+\begin{align}
+	s_{ij}=\operatorname{MLP}_{\phi}(\mathbf{z}_{ij}),\qquad
+	p_{ij}=\sigma(s_{ij})\in(0,1).
+	\label{eq:prob}
+\end{align}
+
+\subsection{Training signal and objective}
+\label{subsec:training}
+Each training micro-cluster $\mathcal{C}_m$ receives its majority training label:
+\begin{align}
+	\tilde{y}_m=\operatorname{mode}\left(\{y_i:\mathbf{x}_i\in\mathcal{C}_m\}\right),
+	\label{eq:maj}
+\end{align}
+inducing binary edge targets
+\begin{align}
+	t_{ij}=\mathbb{I}[\tilde{y}_i=\tilde{y}_j],\qquad (i,j)\in\mathcal{E}.
+	\label{eq:pairlabel}
+\end{align}
+We jointly train $\theta$ and $\phi$ by minimizing binary cross-entropy over labeled candidate edges:
+\begin{align}
+	\mathcal{L}(\theta,\phi)=-\frac{1}{|\mathcal{E}|}\sum_{(i,j)\in\mathcal{E}}
+	\Big(t_{ij}\log p_{ij}+(1-t_{ij})\log(1-p_{ij})\Big).
+	\label{eq:loss}
+\end{align}
+When only a subset of $\mathcal{D}_{\mathrm{tr}}$ is labeled (Section~\ref{subsec:results}), Eq.~(\ref{eq:loss}) restricts to edges with labeled endpoints while unlabeled nodes remain integrated via self-attention.
+
+\subsection{Greedy hierarchical merging and inference}
+Sorting candidate edges in descending order of $p_{ij}$, Union-Find~\cite{tarjan1975unionfind} greedily merges connected components until $K_{\mathrm{target}}$ macro-clusters remain, yielding micro-to-macro mapping $G_m$ and sample micro-assignments $M_n$:
+\begin{align}
+	G_m \in \{1,\ldots,K_{\mathrm{target}}\},
+	\label{eq:Gm}
+\end{align}
+\begin{align}
+	M_n \in \{1,\ldots,K_{\mathrm{eff}}\},
+	\label{eq:Mn}
+\end{align}
+\begin{align}
+	\widehat{y}_n = G_{M_n}.
+	\label{eq:trainassign_macro}
+\end{align}
+When \texttt{--prob\_floor} $>0$ is active, Union-Find prioritizes confident merges ($p_{ij}\ge\text{\texttt{prob\_floor}}$) before lower-probability edges; if sparse connectivity leaves more than $K_{\mathrm{target}}$ components, a deterministic centroid-distance fallback over different-component pairs $\mathcal{S}$ merges
+\begin{align}
+	(i^\star,j^\star)=\arg\min_{(i,j)\in\mathcal{S}} D_{ij}
+	\label{eq:fallback}
+\end{align}
+until $K_{\mathrm{target}}$ clusters are reached. For any training sample $\mathbf{x}_n$, Eq.~(\ref{eq:trainassign_macro}) gives
+\begin{align}
+	\widehat{y}_n = G_{M_n},
+	\label{eq:trainassign}
+\end{align}
+and at label-free test time each sample $\mathbf{x}\in\mathcal{D}_{\mathrm{te}}$ maps to its nearest micro-centroid:
+\begin{align}
+	M^\star(\mathbf{x})=\arg\min_{1\le m\le K_{\mathrm{eff}}}\lVert \mathbf{x}-\boldsymbol{\mu}_m\rVert_2,
+	\label{eq:nearest_micro}
+\end{align}
+\begin{align}
+	\widehat{y}(\mathbf{x}) = G_{M^\star(\mathbf{x})}.
+	\label{eq:testassign}
+\end{align}
+Overall, micro-clustering reduces attention complexity from $\mathcal{O}(N^2)$ to $\mathcal{O}(K_{\mathrm{eff}}^2)$, while boundary shells, density compatibility, and global self-attention support accurate hierarchical merging across complex geometries.
+
+
+\section{Experiments}
+\label{sec:experiments}
+
+We evaluate \textbf{GOTHIC} across $9$ synthetic and $11$ real clustering benchmarks using a reproducible training/testing protocol and both external and internal metrics.
+
+\noindent\textbf{Execution environment and code.}
+All runs executed on CPU only on a Windows~11 workstation (13th Gen Intel Core i5-1335U, 24\,GB RAM) without a discrete GPU. Source code and reproduction scripts are available at \href{https://github.com/amkharazi/GOTHIC}{https://github.com/amkharazi/GOTHIC}.
+
+\subsection{Datasets}
+\label{subsec:datasets}
+
+The benchmark suite spans $9$ synthetic 2D datasets---$7$ SIPU geometric benchmarks~\cite{sipu_datasets} (\texttt{compound}, \texttt{aggregation}, \texttt{d31}, \texttt{flame}, \texttt{jain}, \texttt{pathbased}~\cite{chang2008robust}, \texttt{r15}) plus two \texttt{scikit-learn} non-convex manifolds (\texttt{noisy\_circles}, \texttt{noisy\_moons})~\cite{pedregosa2011scikit}---and $11$ UCI/OpenML real datasets~\cite{vanschoren2014openml}: \texttt{breast\_cancer}~\cite{uci_wdbc}, \texttt{iris}~\cite{uci_iris,fisher1936iris}, \texttt{wine}~\cite{uci_wine}, \texttt{seeds}, \texttt{banknote}, \texttt{ionosphere}, \texttt{vehicle}, \texttt{segment}, \texttt{olivetti\_faces}~\cite{samaria1994face}, \texttt{digits}~\cite{uci_optdigits}, and \texttt{pendigits} ($N=10{,}992$) (Table~\ref{tab:datasets}). Class/group labels serve solely for evaluation and (where applicable) training-split merge supervision, with zero test-label exposure at inference.
+
+\begin{table}[t]
+	\centering
+	\footnotesize
+	\setlength{\tabcolsep}{5pt}
+	\renewcommand{\arraystretch}{0.96}
+	\begin{tabular}{l c r r r}
+		\toprule
+		Dataset & Type & $N$ & $d$ & $K$ \\
+		\midrule
+		compound~\cite{sipu_datasets}      & Synthetic & 399  & 2  & 6  \\
+		aggregation~\cite{sipu_datasets}   & Synthetic & 788  & 2  & 7  \\
+		d31~\cite{sipu_datasets}           & Synthetic & 3100 & 2  & 31 \\
+		flame~\cite{sipu_datasets}         & Synthetic & 240  & 2  & 2  \\
+		jain~\cite{sipu_datasets}          & Synthetic & 373  & 2  & 2  \\
+		pathbased~\cite{sipu_datasets,chang2008robust} & Synthetic & 300  & 2  & 3  \\
+		r15~\cite{sipu_datasets}           & Synthetic & 600  & 2  & 15 \\
+		noisy\_circles~\cite{pedregosa2011scikit} & Synthetic & 1500 & 2  & 2  \\
+		noisy\_moons~\cite{pedregosa2011scikit}   & Synthetic & 1500 & 2  & 2  \\
+		\midrule
+		breast\_cancer~\cite{uci_wdbc}      & Real & 569   & 30   & 2  \\
+		iris~\cite{uci_iris,fisher1936iris} & Real & 150   & 4    & 3  \\
+		wine~\cite{uci_wine}                & Real & 178   & 13   & 3  \\
+		olivetti\_faces~\cite{samaria1994face} & Real & 400 & 4096 & 40 \\
+		digits~\cite{uci_optdigits}         & Real & 1797  & 64   & 10 \\
+		seeds~\cite{vanschoren2014openml}      & Real & 210   & 7    & 3  \\
+		banknote~\cite{vanschoren2014openml}   & Real & 1372  & 4    & 2  \\
+		ionosphere~\cite{vanschoren2014openml} & Real & 351   & 34   & 2  \\
+		vehicle~\cite{vanschoren2014openml}    & Real & 846   & 18   & 4  \\
+		segment~\cite{vanschoren2014openml}    & Real & 2310  & 19   & 7  \\
+		pendigits~\cite{vanschoren2014openml}  & Real & 10992 & 16   & 10 \\
+		\bottomrule
+	\end{tabular}
+	\caption{Datasets used in evaluation ($N$ samples, $d$ features, $K$ ground-truth clusters/classes)~\cite{sipu_datasets,pedregosa2011scikit,uci_wdbc,uci_iris,fisher1936iris,uci_wine,samaria1994face,uci_optdigits,vanschoren2014openml}.}
+	\label{tab:datasets}
+\end{table}
+
+\subsection{Protocol and evaluation metrics}
+\label{subsec:protocol_metrics}
+
+Main single-run benchmark tables use seed $42$ with an $80\%/20\%$ density-balanced split (Section~\ref{sec:method}). GOTHIC fits its merge scorer using training-split labels solely to form binary targets $t_{ij}$, whereas unsupervised baselines ($k$-means, Spectral Clustering, DBSCAN, HDBSCAN, INSDPC, AMD-DBSCAN, MDBSCAN, IDEC, GNN, Contrastive GNN, GBC, GBSC, GB-DP) never access labels; hence primary tables contrast a \emph{learned label-guided merge policy} against \emph{unsupervised clustering baselines} under the identical split and out-of-sample evaluation rule (fit on $\mathcal{D}_{\mathrm{tr}}$, evaluated on $\mathcal{D}_{\mathrm{te}}$). Because the density-balanced split places the densest $20\%$ core points per class in $\mathcal{D}_{\mathrm{te}}$ and Table~\ref{tab:gothic_dataset_cfg} tunes per-dataset settings, Section~\ref{subsec:results} additionally evaluates: (i) $5$-seed \emph{random} $80\%/20\%$ splits ($\text{seeds}\in\{42,0,1,2,3\}$) and $3$-seed balanced splits, (ii) a single shared-rule configuration (\emph{GOTHIC-Fixed}) with and without $k_{\min}$ stabilization, (iii) $10\%$--$100\%$ label budgets, (iv) supervised/semi-supervised baselines (\emph{Seeded-KMeans}, \emph{NCA+KMeans}, \emph{Sup-MLP}, \emph{Sup-PairMLP}), (v) granular-ball baselines (\emph{GBC}, \emph{GBSC}, \emph{GB-DP}), and (vi) Wilcoxon signed-rank tests and CPU runtimes.
+
+\begin{itemize}
+	\item \textbf{External metrics:} NMI, chance-corrected AMI~\cite{vinh2010itmeasures}, ARI~\cite{hubert1985comparing}, FMI~\cite{fowlkes1983method}, and bipartite-matched clustering accuracy (ACC).
+	\item \textbf{Internal metrics:} Silhouette~\cite{rousseeuw1987silhouettes}, Davies--Bouldin (DB)~\cite{davies1979db}, and Calinski--Harabasz (CH)~\cite{calinski1974dendrite}.
+\end{itemize}
+
+\noindent\textbf{Baselines and settings.}
+Unsupervised baselines span $k$-means~\cite{macqueen1967kmeans,lloyd1982least}, Spectral Clustering~\cite{ng2002spectral}, DBSCAN~\cite{ester1996dbscan}, HDBSCAN~\cite{campello2013hdbscan}, INSDPC~\cite{liu2025insdpc,rodriguez2014dpc}, AMD-DBSCAN, MDBSCAN, IDEC~\cite{guo2017idec,xie2016dec}, and GCN-based GNN / Contrastive GNN~\cite{kipf2017gcn,velickovic2019dgi,you2020graphcl}. Granular-ball baselines comprise \emph{GBC}~\cite{xia2022gbc}, \emph{GBSC}~\cite{xie2023gbsc}, and \emph{GB-DP}~\cite{cheng2023gbdp} under the same $80\%/20\%$ split with $1$-NN test assignment. Supervised/semi-supervised baselines comprise \emph{Seeded-KMeans}~\cite{basu2002seeded}, \emph{NCA+KMeans}~\cite{goldberger2004nca}, \emph{Sup-MLP}, and \emph{Sup-PairMLP} (GOTHIC without the Transformer encoder). Tables~\ref{tab:gothic_shared_cfg}--\ref{tab:baseline_cfg} list all hyperparameters; on \texttt{olivetti\_faces} ($d=4096$), GOTHIC applies PCA($128$) prior to micro-clustering~\cite{jolliffe2002pca}.
+
+\begin{table}[!ht]
+	\centering
+	\footnotesize
+	\begin{minipage}[t]{0.42\linewidth}
+		\centering
+		\setlength{\tabcolsep}{4pt}
+		\renewcommand{\arraystretch}{1.02}
+		\begin{tabular}{l c}
+			\toprule
+			Setting & Value \\
+			\midrule
+			Model dim $d_{\mathrm{model}}$ & $32$ \\
+			Attention heads & $4$ \\
+			MLP hidden size & $64$ \\
+			Boundary parameter $b$ & $5$ \\
+			Training epochs & $2000$ \\
+			Learning rate & $10^{-3}$ \\
+			Weight decay & $10^{-4}$ \\
+			\bottomrule
+		\end{tabular}
+		\caption{Shared GOTHIC architecture and optimization hyperparameters.}
+		\label{tab:gothic_shared_cfg}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.55\linewidth}
+		\centering
+		\setlength{\tabcolsep}{4pt}
+		\renewcommand{\arraystretch}{0.95}
+		\begin{tabular}{l c c c c}
+			\toprule
+			Dataset & $k_{\text{target}}$ & $n_{\text{micro}}$ & $q$ & $L$ \\
+			\midrule
+			compound        & 6  & 91  & 0.3  & 2 \\
+			aggregation     & 7  & 120 & 0.3  & 2 \\
+			d31             & 31 & 85  & 0.3  & 2 \\
+			flame           & 2  & 25  & 0.3  & 2 \\
+			jain            & 2  & 50  & 0.3  & 2 \\
+			noisy\_circles  & 2  & 100 & 0.3  & 2 \\
+			noisy\_moons    & 2  & 100 & 0.3  & 2 \\
+			pathbased       & 3  & 80  & 0.15 & 3 \\
+			r15             & 15 & 45  & 0.3  & 2 \\
+			wine            & 3  & 5   & 0.6  & 3 \\
+			iris            & 3  & 70  & 0.3  & 2 \\
+			breast\_cancer  & 2  & 15  & 0.9  & 1 \\
+			digits          & 10 & 120 & 0.4  & 4 \\
+			olivetti\_faces & 40 & 120 & 0.4  & 4 \\
+			seeds           & 3  & 30  & 0.3  & 2 \\
+			banknote        & 2  & 25  & 0.3  & 2 \\
+			ionosphere      & 2  & 10  & 0.9  & 2 \\
+			vehicle         & 4  & 30  & 0.4  & 2 \\
+			segment         & 7  & 60  & 0.8  & 2 \\
+			pendigits       & 10 & 120 & 0.4  & 4 \\
+			\bottomrule
+		\end{tabular}
+		\caption{Dataset-dependent GOTHIC hyperparameters ($n_{\text{micro}}$, quantile $q$, layers $L$). For \texttt{olivetti\_faces}, PCA($128$) is applied.}
+		\label{tab:gothic_dataset_cfg}
+	\end{minipage}
+\end{table}
+
+\begin{table}[!ht]
+	\centering
+	\footnotesize
+	\setlength{\tabcolsep}{5pt}
+	\renewcommand{\arraystretch}{1.02}
+	\begin{tabular}{l p{0.73\linewidth}}
+		\toprule
+		Method & Hyperparameters (shared across datasets) \\
+		\midrule
+		k-means & $n_{\text{init}}=50$, $\text{max\_iter}=500$. \\
+		Spectral Clustering & $k=k_{\text{target}}$ (default settings). \\
+		DBSCAN & $\varepsilon=0.2$, $\text{min\_samples}=5$. \\
+		HDBSCAN & $\text{min\_cluster\_size}=5$, $\text{min\_samples}=5$, EOM selection, $\text{cluster\_selection\_epsilon}=0$. \\
+		INSDPC & $k_{\text{neighbors}}=30$. \\
+		AMD-DBSCAN & $\varepsilon=1.0$, $\text{min\_samples}=5$, $k_{\text{scale}}=15$. \\
+		MDBSCAN & $\varepsilon_{\min}=0.05$, $\varepsilon_{\max}=1.0$, $n_{\text{levels}}=10$, $\text{min\_samples}=5$. \\
+		GNN & $\text{knn}_k=10$, hidden$=64$, embed$=16$, dropout$=0.1$, lr$=10^{-2}$, wd$=10^{-4}$, epochs$=200$. \\
+		Contrastive GNN & $\text{knn}_k=10$, hidden$=128$, embed$=64$, dropout$=0.1$, epochs$=300$, lr$=10^{-3}$, wd$=10^{-4}$, $\tau=0.2$, edge\_drop$=0.2$, feat\_drop$=0.2$. \\
+		IDEC & latent$=16$, hidden$=128$, pretrain$=100$, finetune$=200$, lr$=10^{-3}$, $\alpha=1.0$, $\gamma=1.0$, update\_interval$=10$. \\
+		GBC & MinMax $[0,1]$, $\text{min\_ball}=2$, $\text{percent\_avg}=0.2$, $K=k_{\text{target}}$~\cite{xia2022gbc}. \\
+		GBSC & MinMax $[0,1]$, $\sigma=0.1$, $n_{\text{clusters}}=k_{\text{target}}$, \texttt{assign\_labels=discretize}~\cite{xie2023gbsc}. \\
+		GB-DP & $2$-means ball splitting ($\text{stop}=\lceil\sqrt{N_{\mathrm{tr}}}\rceil$), top-$k_{\text{target}}$ peaks by $\rho\delta$~\cite{cheng2023gbdp}. \\
+		\bottomrule
+	\end{tabular}
+	\caption{Baseline hyperparameters used in the evaluations.}
+	\label{tab:baseline_cfg}
+\end{table}
+
+\subsection{Quantitative results on synthetic and real datasets}
+\label{subsec:results}
+
+We report quantitative clustering performance under the protocol in Subsection~\ref{subsec:protocol_metrics}. For each dataset, models are fit on the training split and evaluated on the held-out test split. We report NMI, AMI, ARI, FMI, and clustering accuracy (ACC), where higher values indicate better agreement with the ground-truth partition. 
+
+\noindent\textbf{Synthetic benchmarks.}
+Tables~\ref{tab:metrics_synth_a} and~\ref{tab:metrics_synth_b} summarize test-split results on synthetic datasets constructed to stress different clustering regimes. The suite includes mixture-like layouts with varying separation, non-convex geometries, and connectivity-driven structures in which clusters are defined by paths or manifolds rather than compact blobs. These benchmarks therefore expose when centroid assumptions break down, when a single density scale is insufficient, and when correctly recovering global connectivity is essential for high agreement across all metrics.
+
+\begin{table}[!htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{6pt}
+	\renewcommand{\arraystretch}{1.02}
+	\resizebox*{!}{450pt}{%
+	\begin{tabular}{c l c c c c c}
+		\toprule
+		Dataset & Model & NMI & FMI & ARI & AMI & ACC \\
+		\midrule
+		compound & gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & 0.77 & 0.68 & 0.59 & 0.74 & 0.74 \\
+		& spectral & 0.86 & 0.86 & 0.81 & 0.84 & 0.86 \\
+		& dbscan & 0.00 & 0.49 & 0.00 & 0.00 & 0.40 \\
+		& hdbscan & 0.80 & 0.83 & 0.74 & 0.79 & 0.75 \\
+		& insdpc & 0.78 & 0.65 & 0.55 & 0.75 & 0.68 \\
+		& amd\_dbscan & 0.00 & 0.49 & 0.00 & 0.00 & 0.40 \\
+		& mdbscan & 0.55 & 0.51 & 0.26 & 0.50 & 0.54 \\
+		& gnn & 0.66 & 0.69 & 0.58 & 0.62 & 0.78 \\
+		& gnn\_contrastive & 0.77 & 0.79 & 0.72 & 0.74 & 0.81 \\
+		& idec & 0.80 & 0.69 & 0.60 & 0.78 & 0.72 \\
+		\midrule
+		aggregation & gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & 0.92 & 0.83 & 0.79 & 0.91 & 0.78 \\
+		& spectral & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+		& dbscan & 0.00 & 0.46 & 0.00 & 0.00 & 0.35 \\
+		& hdbscan & 0.89 & 0.86 & 0.81 & 0.88 & 0.83 \\
+		& insdpc & 0.84 & 0.72 & 0.65 & 0.82 & 0.73 \\
+		& amd\_dbscan & 0.89 & 0.86 & 0.81 & 0.88 & 0.83 \\
+		& mdbscan & 0.62 & 0.55 & 0.42 & 0.54 & 0.57 \\
+		& gnn & 0.68 & 0.55 & 0.43 & 0.65 & 0.61 \\
+		& gnn\_contrastive & 0.76 & 0.63 & 0.54 & 0.74 & 0.67 \\
+		& idec & 0.89 & 0.83 & 0.78 & 0.88 & 0.88 \\
+		\midrule
+		d31 & gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+		& spectral & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+		& dbscan & 0.02 & 0.17 & 0.00 & 0.00 & 0.04 \\
+		& hdbscan & 0.84 & 0.49 & 0.36 & 0.81 & 0.53 \\
+		& insdpc & 1.00 & 0.99 & 0.99 & 1.00 & 1.00 \\
+		& amd\_dbscan & 0.08 & 0.18 & 0.00 & 0.07 & 0.06 \\
+		& mdbscan & 0.87 & 0.59 & 0.50 & 0.85 & 0.55 \\
+		& gnn & 0.86 & 0.66 & 0.65 & 0.83 & 0.71 \\
+		& gnn\_contrastive & 0.91 & 0.76 & 0.75 & 0.88 & 0.79 \\
+		& idec & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+		\midrule
+		flame & gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & 0.87 & 0.96 & 0.92 & 0.87 & 0.98 \\
+		& spectral & 0.00 & 0.73 & 0.00 & 0.00 & 0.65 \\
+		& dbscan & 0.00 & 0.73 & 0.00 & 0.00 & 0.65 \\
+		& hdbscan & 0.43 & 0.63 & 0.36 & 0.40 & 0.81 \\
+		& insdpc & 0.04 & 0.54 & 0.04 & 0.02 & 0.62 \\
+		& amd\_dbscan & 0.00 & 0.73 & 0.00 & 0.00 & 0.65 \\
+		& mdbscan & 0.39 & 0.54 & 0.21 & 0.35 & 0.58 \\
+		& gnn & 0.18 & 0.58 & -0.03 & 0.17 & 0.56 \\
+		& gnn\_contrastive & 0.25 & 0.58 & 0.06 & 0.24 & 0.65 \\
+		& idec & 0.60 & 0.81 & 0.62 & 0.60 & 0.90 \\
+		\bottomrule
+	\end{tabular}%
+	}
+	\caption{Synthetic datasets: test-split clustering performance on compound, aggregation, d31, and flame, reported using NMI, FMI, ARI, AMI, and ACC. GOTHIC learns its merge scorer using training-split edge supervision (test inference is label-free), whereas the baseline methods are fully unsupervised.}
+	\label{tab:metrics_synth_a}
+\end{table}
+
+Across the first four synthetic datasets (Table~\ref{tab:metrics_synth_a}), GOTHIC recovers the ground-truth partition, reaching 1.00 on all metrics for compound, aggregation, d31, and flame. On compound, spectral clustering is the strongest baseline (NMI 0.86, ARI 0.81, ACC 0.86), followed by HDBSCAN (ARI 0.74). On aggregation, both GOTHIC and spectral clustering achieve perfect recovery, indicating that the dataset aligns well with graph-Laplacian structure. On d31 (k=31), several methods also reach the optimum (k-means, spectral, and IDEC), while single-scale density baselines such as DBSCAN and AMD-DBSCAN collapse to degenerate partitions. Finally, flame highlights a common metric mismatch: k-means obtains high ACC (0.98) but lower agreement scores (NMI/AMI 0.87/0.87), suggesting that label-permutation accuracy can remain high despite structural merge/split errors. In contrast, GOTHIC remains consistent across information-theoretic and pair-counting metrics.
+
+\begin{table}[!htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{6pt}
+	\renewcommand{\arraystretch}{1.02}
+	\resizebox*{!}{450pt}{%
+	\begin{tabular}{c l c c c c c}
+		\toprule
+		Dataset & Model & NMI & FMI & ARI & AMI & ACC \\
+		\midrule
+		jain & gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & 0.39 & 0.69 & 0.31 & 0.38 & 0.78 \\
+		& spectral & 0.24 & 0.80 & 0.25 & 0.23 & 0.81 \\
+		& dbscan & 0.00 & 0.78 & 0.00 & 0.00 & 0.74 \\
+		& hdbscan & 0.88 & 0.98 & 0.94 & 0.87 & 0.82 \\
+		& insdpc & 0.09 & 0.65 & -0.10 & 0.08 & 0.61 \\
+		& amd\_dbscan & 0.00 & 0.78 & 0.00 & 0.00 & 0.74 \\
+		& mdbscan & 0.16 & 0.41 & -0.12 & 0.09 & 0.36 \\
+		& gnn & 0.46 & 0.76 & 0.45 & 0.46 & 0.84 \\
+		& gnn\_contrastive & 0.46 & 0.76 & 0.45 & 0.46 & 0.84 \\
+		& idec & 0.29 & 0.61 & 0.13 & 0.28 & 0.69 \\
+		\midrule
+		noisy\_circles & gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & 0.00 & 0.50 & 0.00 & 0.00 & 0.53 \\
+		& spectral & 0.00 & 0.50 & 0.00 & 0.00 & 0.52 \\
+		& dbscan & 0.00 & 0.71 & 0.00 & 0.00 & 0.50 \\
+		& hdbscan & 0.63 & 0.83 & 0.70 & 0.62 & 0.82 \\
+		& insdpc & 0.00 & 0.50 & 0.00 & 0.00 & 0.51 \\
+		& amd\_dbscan & 0.00 & 0.71 & 0.00 & 0.00 & 0.50 \\
+		& mdbscan & 0.42 & 0.60 & 0.35 & 0.40 & 0.56 \\
+		& gnn & 0.00 & 0.53 & 0.00 & 0.00 & 0.54 \\
+		& gnn\_contrastive & 0.01 & 0.50 & 0.01 & 0.00 & 0.55 \\
+		& idec & 0.00 & 0.50 & 0.00 & 0.00 & 0.54 \\
+		\midrule
+		pathbased & gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & 0.49 & 0.64 & 0.39 & 0.47 & 0.65 \\
+		& spectral & 0.60 & 0.69 & 0.52 & 0.59 & 0.80 \\
+		& dbscan & 0.00 & 0.57 & 0.00 & 0.00 & 0.37 \\
+		& hdbscan & 0.71 & 0.78 & 0.68 & 0.69 & 0.68 \\
+		& insdpc & 0.50 & 0.64 & 0.39 & 0.49 & 0.63 \\
+		& amd\_dbscan & 0.00 & 0.57 & 0.00 & 0.00 & 0.37 \\
+		& mdbscan & 0.03 & 0.56 & 0.00 & 0.00 & 0.37 \\
+		& gnn & 0.42 & 0.55 & 0.32 & 0.40 & 0.62 \\
+		& gnn\_contrastive & 0.45 & 0.58 & 0.36 & 0.43 & 0.70 \\
+		& idec & 0.49 & 0.64 & 0.39 & 0.47 & 0.65 \\
+		\midrule
+		r15 & gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+		& spectral & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+		& dbscan & 0.60 & 0.25 & 0.10 & 0.41 & 0.48 \\
+		& hdbscan & 0.74 & 0.44 & 0.24 & 0.67 & 0.53 \\
+		& insdpc & 0.92 & 0.75 & 0.70 & 0.89 & 0.73 \\
+		& amd\_dbscan & 0.74 & 0.44 & 0.24 & 0.67 & 0.53 \\
+		& mdbscan & 0.74 & 0.44 & 0.24 & 0.67 & 0.53 \\
+		& gnn & 0.78 & 0.57 & 0.52 & 0.70 & 0.59 \\
+		& gnn\_contrastive & 0.78 & 0.57 & 0.52 & 0.70 & 0.59 \\
+		& idec & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+		\midrule
+		noisy\_moons & gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & 0.20 & 0.63 & 0.25 & 0.19 & 0.75 \\
+		& spectral & 0.22 & 0.64 & 0.28 & 0.21 & 0.77 \\
+		& dbscan & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& hdbscan & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& insdpc & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& amd\_dbscan & 0.00 & 0.71 & 0.00 & 0.00 & 0.50 \\
+		& mdbscan & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& gnn & 0.45 & 0.72 & 0.41 & 0.45 & 0.82 \\
+		& gnn\_contrastive & 0.32 & 0.66 & 0.21 & 0.31 & 0.73 \\
+		& idec & 0.22 & 0.64 & 0.28 & 0.22 & 0.77 \\
+		\bottomrule
+	\end{tabular}
+	}
+	\caption{Synthetic datasets: test-split clustering performance on jain, noisy\_circles, pathbased, r15, and noisy\_moons, reported using NMI, FMI, ARI, AMI, and ACC. GOTHIC learns its merge scorer using training-split edge supervision (test inference is label-free), whereas the baseline methods are fully unsupervised.}
+	\label{tab:metrics_synth_b}
+\end{table}
+
+On the non-convex synthetic suite (Table~\ref{tab:metrics_synth_b}), GOTHIC attains $1.00$ across all metrics on every benchmark. Baselines struggle on ring and path connectivity: on \texttt{noisy\_circles} and \texttt{noisy\_moons}, centroid/spectral/IDEC/GNN models collapse or split the crescents ($k$-means ARI $\le 0.25$), whereas HDBSCAN partially recovers rings ($\text{ACC}=0.82$) and matches $1.00$ on moons; on \texttt{pathbased} and \texttt{jain}, even HDBSCAN drops to ARI $0.68$ and $0.94$. Meanwhile, GOTHIC matches the ceiling on mixture-like \texttt{r15} without sacrificing easy regimes.
+
+\noindent\textbf{Real-data benchmarks.}
+Tables~\ref{tab:metrics_real} and~\ref{tab:metrics_real_b} evaluate all $11$ real datasets under the same protocol and hyperparameters.
+
+\begin{table}[!htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{6pt}
+	\renewcommand{\arraystretch}{1.02}
+	\resizebox*{!}{440pt}{%
+	\begin{tabular}{c l c c c c c}
+		\toprule
+		Dataset & Model & NMI & FMI & ARI & AMI & ACC \\
+		\midrule
+		& gothic & \textbf{0.86} & \textbf{0.85} & \textbf{0.78} & \textbf{0.81} & \textbf{0.94} \\
+		& kmeans & 0.76 & 0.72 & 0.52 & 0.66 & 0.89 \\
+		& spectral & 0.00 & 0.57 & 0.00 & 0.00 & 0.39 \\
+		& dbscan & 0.00 & 0.57 & 0.00 & 0.00 & 0.39 \\
+		wine & hdbscan & 0.63 & 0.53 & 0.36 & 0.56 & 0.44 \\
+		& insdpc & 0.79 & 0.80 & 0.71 & 0.77 & 0.89 \\
+		& amd\_dbscan & 0.79 & 0.80 & 0.71 & 0.77 & 0.89 \\
+		& mdbscan & 0.00 & 0.57 & 0.00 & 0.00 & 0.39 \\
+		& gnn & 0.80 & 0.83 & 0.74 & 0.79 & 0.91 \\
+		& gnn\_contrastive & 0.82 & 0.84 & 0.75 & 0.81 & 0.92 \\
+		& idec & 0.50 & 0.64 & 0.39 & 0.49 & 0.62 \\
+		\midrule
+		& gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & 0.74 & 0.79 & 0.62 & 0.73 & 0.90 \\
+		& spectral & 0.00 & 0.56 & 0.00 & 0.00 & 0.33 \\
+		& dbscan & 0.00 & 0.56 & 0.00 & 0.00 & 0.33 \\
+		iris & hdbscan & 0.73 & 0.76 & 0.55 & 0.72 & 0.67 \\
+		& insdpc & 0.67 & 0.69 & 0.47 & 0.64 & 0.60 \\
+		& amd\_dbscan & 0.67 & 0.69 & 0.47 & 0.64 & 0.60 \\
+		& mdbscan & 0.73 & 0.76 & 0.55 & 0.72 & 0.67 \\
+		& gnn & 0.70 & 0.75 & 0.54 & 0.69 & 0.93 \\
+		& gnn\_contrastive & 0.51 & 0.69 & 0.36 & 0.49 & 0.85 \\
+		& idec & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		\midrule
+		& gothic & \textbf{0.77} & \textbf{0.92} & \textbf{0.83} & \textbf{0.77} & \textbf{0.96} \\
+		& kmeans & 0.20 & 0.72 & 0.15 & 0.19 & 0.72 \\
+		& spectral & 0.00 & 0.73 & 0.00 & 0.00 & 0.63 \\
+		& dbscan & 0.00 & 0.73 & 0.00 & 0.00 & 0.63 \\
+		breast\_cancer & hdbscan & 0.35 & 0.76 & 0.42 & 0.38 & 0.81 \\
+		& insdpc & 0.23 & 0.59 & 0.08 & 0.26 & 0.65 \\
+		& amd\_dbscan & 0.00 & 0.73 & 0.00 & 0.00 & 0.63 \\
+		& mdbscan & 0.00 & 0.73 & 0.00 & 0.00 & 0.63 \\
+		& gnn & 0.00 & 0.73 & 0.00 & 0.00 & 0.63 \\
+		& gnn\_contrastive & 0.00 & 0.73 & 0.00 & 0.00 & 0.63 \\
+		& idec & 0.00 & 0.73 & 0.00 & 0.00 & 0.63 \\
+		\midrule
+		& gothic & \textbf{0.99} & \textbf{0.99} & \textbf{0.98} & \textbf{0.99} & \textbf{1.00} \\
+		& kmeans & 0.61 & 0.75 & 0.51 & 0.60 & 0.73 \\
+		& spectral & 0.00 & 0.47 & 0.00 & 0.00 & 0.10 \\
+		& dbscan & 0.00 & 0.47 & 0.00 & 0.00 & 0.10 \\
+		digits & hdbscan & 0.10 & 0.49 & 0.05 & 0.03 & 0.11 \\
+		& insdpc & 0.34 & 0.55 & 0.26 & 0.33 & 0.35 \\
+		& amd\_dbscan & 0.00 & 0.47 & 0.00 & 0.00 & 0.10 \\
+		& mdbscan & 0.05 & 0.47 & 0.01 & 0.03 & 0.11 \\
+		& gnn & 0.81 & 0.89 & 0.81 & 0.81 & 0.91 \\
+		& gnn\_contrastive & 0.91 & 0.94 & 0.90 & 0.91 & 0.93 \\
+		& idec & 0.88 & 0.73 & 0.65 & 0.83 & 0.82 \\
+		\midrule
+		& gothic & \textbf{0.93} & \textbf{0.54} & \textbf{0.46} & \textbf{0.72} & \textbf{0.80} \\
+		& kmeans & 0.86 & 0.44 & 0.29 & 0.61 & 0.61 \\
+		& spectral & 0.00 & 0.03 & 0.00 & 0.00 & 0.03 \\
+		& dbscan & 0.00 & 0.03 & 0.00 & 0.00 & 0.03 \\
+		olivetti\_faces & hdbscan & 0.46 & 0.25 & 0.11 & 0.34 & 0.53 \\
+		& insdpc & 0.14 & 0.11 & 0.02 & 0.09 & 0.12 \\
+		& amd\_dbscan & 0.00 & 0.03 & 0.00 & 0.00 & 0.03 \\
+		& mdbscan & 0.15 & 0.13 & 0.02 & 0.08 & 0.18 \\
+		& gnn & 0.58 & 0.36 & 0.23 & 0.38 & 0.42 \\
+		& gnn\_contrastive & 0.70 & 0.40 & 0.29 & 0.48 & 0.57 \\
+		& idec & 0.78 & 0.32 & 0.16 & 0.54 & 0.65 \\
+		\bottomrule
+	\end{tabular}
+	}
+	\caption{Real datasets (part I): test-split clustering performance of GOTHIC and all baselines on wine, iris, breast\_cancer, digits, and olivetti\_faces under the shared evaluation protocol. GOTHIC learns its merge scorer using training-split edge supervision (test inference is label-free), whereas the baseline methods are fully unsupervised.}
+	\label{tab:metrics_real}
+\end{table}
+
+\begin{table}[!htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{6pt}
+	\renewcommand{\arraystretch}{1.02}
+	\resizebox*{!}{430pt}{%
+	\begin{tabular}{c l c c c c c}
+		\toprule
+		Dataset & Model & NMI & FMI & ARI & AMI & ACC \\
+		\midrule
+		& gothic & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& kmeans & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& spectral & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		& dbscan & 0.00 & 0.56 & 0.00 & 0.00 & 0.33 \\
+		seeds & hdbscan & 0.65 & 0.67 & 0.44 & 0.63 & 0.55 \\
+		& insdpc & 0.50 & 0.63 & 0.39 & 0.47 & 0.62 \\
+		& amd\_dbscan & 0.00 & 0.56 & 0.00 & 0.00 & 0.33 \\
+		& mdbscan & 0.70 & 0.74 & 0.52 & 0.68 & 0.64 \\
+		& gnn & 0.73 & 0.76 & 0.56 & 0.73 & 0.67 \\
+		& gnn\_contrastive & 0.73 & 0.76 & 0.56 & 0.73 & 0.67 \\
+		& idec & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		\midrule
+		& gothic & \textbf{0.81} & \textbf{0.93} & \textbf{0.86} & \textbf{0.81} & \textbf{0.96} \\
+		& kmeans & 0.01 & 0.60 & 0.01 & 0.00 & 0.57 \\
+		& spectral & 0.00 & 0.71 & 0.00 & 0.00 & 0.55 \\
+		& dbscan & 0.00 & 0.71 & 0.00 & 0.00 & 0.55 \\
+		banknote & hdbscan & 0.37 & 0.44 & 0.18 & 0.36 & 0.39 \\
+		& insdpc & 0.00 & 0.52 & 0.00 & 0.00 & 0.50 \\
+		& amd\_dbscan & 0.00 & 0.71 & 0.00 & 0.00 & 0.55 \\
+		& mdbscan & 0.26 & 0.27 & 0.05 & 0.24 & 0.24 \\
+		& gnn & 0.42 & 0.69 & 0.34 & 0.42 & 0.79 \\
+		& gnn\_contrastive & 0.00 & 0.71 & 0.00 & 0.00 & 0.55 \\
+		& idec & 0.01 & 0.57 & 0.00 & 0.01 & 0.52 \\
+		\midrule
+		& gothic & \textbf{0.90} & \textbf{0.97} & \textbf{0.94} & \textbf{0.90} & \textbf{0.99} \\
+		& kmeans & 0.83 & 0.95 & 0.89 & 0.83 & 0.97 \\
+		& spectral & 0.04 & 0.73 & 0.02 & 0.02 & 0.66 \\
+		& dbscan & 0.00 & 0.73 & 0.00 & 0.00 & 0.64 \\
+		ionosphere & hdbscan & 0.04 & 0.73 & 0.02 & 0.02 & 0.66 \\
+		& insdpc & \textbf{0.90} & \textbf{0.97} & \textbf{0.94} & \textbf{0.90} & \textbf{0.99} \\
+		& amd\_dbscan & 0.00 & 0.73 & 0.00 & 0.00 & 0.64 \\
+		& mdbscan & 0.77 & 0.92 & 0.83 & 0.77 & 0.96 \\
+		& gnn & 0.00 & 0.73 & 0.00 & 0.00 & 0.64 \\
+		& gnn\_contrastive & 0.00 & 0.73 & 0.00 & 0.00 & 0.64 \\
+		& idec & 0.83 & 0.95 & 0.89 & 0.83 & 0.97 \\
+		\midrule
+		& gothic & \textbf{0.71} & \textbf{0.75} & \textbf{0.64} & \textbf{0.71} & \textbf{0.74} \\
+		& kmeans & 0.50 & 0.60 & 0.40 & 0.50 & 0.60 \\
+		& spectral & 0.00 & 0.50 & 0.00 & 0.00 & 0.26 \\
+		& dbscan & 0.00 & 0.50 & 0.00 & 0.00 & 0.26 \\
+		vehicle & hdbscan & 0.00 & 0.50 & 0.00 & 0.00 & 0.26 \\
+		& insdpc & 0.51 & 0.62 & 0.42 & 0.50 & 0.54 \\
+		& amd\_dbscan & 0.00 & 0.50 & 0.00 & 0.00 & 0.26 \\
+		& mdbscan & 0.00 & 0.50 & 0.00 & 0.00 & 0.26 \\
+		& gnn & 0.49 & 0.64 & 0.40 & 0.49 & 0.50 \\
+		& gnn\_contrastive & 0.51 & 0.62 & 0.42 & 0.50 & 0.53 \\
+		& idec & 0.49 & 0.62 & 0.38 & 0.48 & 0.49 \\
+		\midrule
+		& gothic & \textbf{0.79} & \textbf{0.72} & \textbf{0.67} & \textbf{0.79} & \textbf{0.81} \\
+		& kmeans & 0.47 & 0.41 & 0.25 & 0.46 & 0.43 \\
+		& spectral & 0.00 & 0.38 & 0.00 & 0.00 & 0.14 \\
+		& dbscan & 0.00 & 0.38 & 0.00 & 0.00 & 0.14 \\
+		segment & hdbscan & 0.35 & 0.43 & 0.10 & 0.34 & 0.29 \\
+		& insdpc & 0.51 & 0.42 & 0.27 & 0.50 & 0.50 \\
+		& amd\_dbscan & 0.35 & 0.43 & 0.10 & 0.34 & 0.29 \\
+		& mdbscan & 0.00 & 0.38 & 0.00 & 0.00 & 0.14 \\
+		& gnn & 0.37 & 0.35 & 0.14 & 0.35 & 0.39 \\
+		& gnn\_contrastive & 0.00 & 0.38 & 0.00 & 0.00 & 0.14 \\
+		& idec & 0.57 & 0.51 & 0.39 & 0.56 & 0.56 \\
+		\midrule
+		& gothic & \textbf{0.96} & \textbf{0.94} & \textbf{0.93} & \textbf{0.96} & \textbf{0.96} \\
+		& kmeans & 0.83 & 0.74 & 0.71 & 0.83 & 0.77 \\
+		& spectral & -- & -- & -- & -- & -- \\
+		& dbscan & 0.00 & 0.32 & 0.00 & 0.00 & 0.10 \\
+		pendigits & hdbscan & 0.87 & 0.84 & 0.82 & 0.87 & 0.83 \\
+		& insdpc & 0.78 & 0.63 & 0.56 & 0.78 & 0.68 \\
+		& amd\_dbscan & 0.00 & 0.32 & 0.00 & 0.00 & 0.10 \\
+		& mdbscan & 0.00 & 0.32 & 0.00 & 0.00 & 0.10 \\
+		& gnn & 0.57 & 0.46 & 0.38 & 0.57 & 0.57 \\
+		& gnn\_contrastive & 0.47 & 0.35 & 0.22 & 0.46 & 0.42 \\
+		& idec & 0.79 & 0.74 & 0.71 & 0.79 & 0.82 \\
+		\bottomrule
+	\end{tabular}
+	}
+	\caption{Real datasets (part II): test-split clustering performance on seeds, banknote, ionosphere, vehicle, segment, and pendigits under the shared evaluation protocol. GOTHIC learns its merge scorer using training-split edge supervision (test inference is label-free), whereas the baseline methods are fully unsupervised. On pendigits, Spectral Clustering exceeded the 150\,s per-run timeout (--).}
+	\label{tab:metrics_real_b}
+\end{table}
+
+On real datasets (Tables~\ref{tab:metrics_real} and~\ref{tab:metrics_real_b}), GOTHIC achieves the top (or tied-top) score across all $11$ benchmarks, with the widest margins on multi-scale, non-linear, and higher-dimensional data. On \texttt{iris} and \texttt{seeds}, GOTHIC achieves $1.00$ across all metrics; on \texttt{wine} and \texttt{breast\_cancer}, it leads all unsupervised baselines in NMI/ARI/ACC ($0.86/0.78/0.94$ and $0.77/0.83/0.96$). On \texttt{digits}, GOTHIC reaches $\text{ACC}=1.00$ ($\text{NMI}=0.99$), and on \texttt{olivetti\_faces} (after PCA-$128$) it achieves $\text{NMI}=0.93, \text{ACC}=0.80$ while density methods over-fragment. On extended heterogeneous-scale benchmarks (Table~\ref{tab:metrics_real_b}), GOTHIC clearly separates itself from baselines that collapse or stagnate: \texttt{banknote} ($\text{ARI}=0.86, \text{ACC}=0.96$ vs.\ $k$-means $0.01$ ARI / IDEC $0.00$ ARI), \texttt{ionosphere} ($\text{ARI}=0.94, \text{ACC}=0.99$), \texttt{vehicle} ($\text{ARI}=0.64, \text{ACC}=0.74$ vs.\ contrastive GNN $0.42$ ARI), \texttt{segment} ($\text{ARI}=0.67, \text{ACC}=0.81$ vs.\ IDEC $0.39$ ARI), and \texttt{pendigits} ($N=10{,}992$, $\text{NMI}=0.96, \text{ARI}=0.93, \text{ACC}=0.96$ vs.\ HDBSCAN $0.82$ ARI and $k$-means/IDEC $0.71$ ARI).
+
+\noindent\textbf{Internal metrics.}
+Table~\ref{tab:internal_selected} reports label-free internal metrics---Silhouette (Sil), Davies--Bouldin (DB), and Calinski--Harabasz (CH)---on five representative datasets.
+
+\begin{table*}[!htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{6pt}
+	\renewcommand{\arraystretch}{1.02}
+		\begin{tabular}{l l c c c}
+			\toprule
+			Dataset & Model & Sil $\uparrow$ & DB $\downarrow$ & CH $\uparrow$ \\
+			\midrule
+			flame & gothic & \textbf{0.698} & \textbf{0.384} & \textbf{122.44} \\
+			& kmeans & 0.656 & 0.456 & 97.38 \\
+			& hdbscan & 0.028 & 1.012 & 18.68 \\
+			& insdpc & 0.082 & 3.457 & 3.53 \\
+			& idec & 0.538 & 0.677 & 66.81 \\
+			\midrule
+			aggregation & gothic & \textbf{0.650} & \textbf{0.401} & 432.64 \\
+			& kmeans & 0.573 & 0.665 & \textbf{461.57} \\
+			& hdbscan & 0.549 & 0.479 & 239.38 \\
+			& insdpc & 0.441 & 0.803 & 293.63 \\
+			& idec & 0.557 & 0.658 & 448.24 \\
+			\midrule
+			r15 & gothic & \textbf{0.924} & 0.112 & 7764.45 \\
+			& kmeans & 0.924 & \textbf{0.112} & 7764.45 \\
+			& hdbscan & 0.681 & 0.310 & 148.59 \\
+			& insdpc & 0.740 & 0.370 & 519.87 \\
+			& idec & 0.924 & 0.113 & \textbf{8036.13} \\
+			\midrule
+			breast\_cancer & gothic & 0.627 & 0.599 & \textbf{198.85} \\
+			& kmeans & \textbf{0.721} & 0.390 & 189.33 \\
+			& hdbscan & 0.279 & 0.902 & 65.82 \\
+			& insdpc & 0.192 & 0.785 & 42.26 \\
+			& idec & 0.704 & \textbf{0.381} & 138.39 \\
+			\midrule
+			olivetti\_faces & gothic & \textbf{0.299} & 1.239 & 5.39 \\
+			& kmeans & 0.156 & 1.294 & 5.09 \\
+			& hdbscan & -0.078 & 2.974 & 2.10 \\
+			& insdpc & 0.095 & 1.395 & 4.44 \\
+			& idec & 0.192 & \textbf{0.716} & \textbf{87.51} \\
+			\bottomrule
+		\end{tabular}%
+	\caption{Internal metrics on real and synthetic datasets (test split). Sil denotes the Silhouette coefficient, DB the Davies--Bouldin index, and CH the Calinski--Harabasz score, computed from the predicted partition in feature space. Boldface marks the best value per dataset and metric among the reported methods.}
+	\label{tab:internal_selected}
+\end{table*}
+
+Internal metrics provide a complementary label-free geometric view: GOTHIC achieves the strongest scores across all three criteria on \texttt{flame}, leads Sil and DB on \texttt{aggregation}, ties for the best Sil ($0.924$) on \texttt{r15}, leads CH ($198.85$) on \texttt{breast\_cancer} (where Euclidean compactness of $k$-means/IDEC does not align with class boundaries), and achieves the best Sil ($0.299$) on high-dimensional \texttt{olivetti\_faces}.
+
+\noindent\textbf{Ablation Study.}
+Figure~\ref{fig:ablation_wine} sweeps the micro-cluster budget ($n_{\text{micro}}$) and graph distance quantile independently on \texttt{wine}. Increasing $n_{\text{micro}}$ from small values yields purer, locally homogeneous micro-clusters and sharply improves test ACC/NMI, whereas excessive over-fragmentation makes boundary statistics noisy and degrades merging stability---revealing a balanced intermediate operating regime. Varying the distance quantile demonstrates a clear connectivity transition: very sparse graphs under-connect same-class micro-nodes and fragment partitions, whereas moderate-to-high quantiles rapidly stabilize both NMI and pointwise ACC once intra-cluster paths are covered.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.49\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{../figures/ablation_n_micro.png}
+		\caption{Micro-cluster budget ($n_{\text{micro}}$).}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.49\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{../figures/ablation_dist_quantile.png}
+		\caption{Graph connectivity (distance quantile).}
+	\end{subfigure}
+	\caption{Ablation Study on wine for two key hyperparameters. Left: varying the micro-cluster budget reveals an intermediate regime that best balances representational detail and stability. Right: varying the distance quantile shows the transition from an under-connected micro-graph to a well-connected regime where performance stabilizes.}
+	\label{fig:ablation_wine}
+\end{figure}
+
+\noindent\textbf{Label-Budget Sensitivity (Partial Supervision).}
+Because GOTHIC uses training-split labels to derive edge targets $t_{ij}$, a natural question is how strongly performance depends on having labels for the entire training set. To evaluate this, we vary the fraction of labeled training samples $\gamma_{\mathrm{lab}} \in \{10\%, 25\%, 50\%, 100\%\}$ (stratified per class) while leaving all remaining training points unlabeled; micro-clusters containing at least one labeled sample inherit their majority label from those labeled members, and Eq.~(\ref{eq:loss}) is optimized only over edges whose endpoints are labeled, while inference and Union-Find merging still operate over the full micro-graph. Table~\ref{tab:label_budget} reports test-split results across six representative synthetic and real datasets. On \texttt{noisy\_moons} and \texttt{banknote}, GOTHIC achieves its full-supervision test performance ($\text{ACC}=1.00$ and $0.96$, respectively) with only $10\%$ of training labels. On \texttt{digits}, $10\%$ label coverage ($84/120$ labeled micro-clusters; $1400/2856$ supervised edges) already yields $\text{NMI}=0.95$ and $\text{ACC}=0.89$, and $25\%$ recovers the full $\text{NMI}=0.99$, $\text{ARI}=0.99$, $\text{ACC}=1.00$ ceiling. Similarly, on \texttt{pendigits}, $25\%$ training labels match the $100\%$ sweep performance ($\text{NMI}=0.94$, $\text{ARI}=0.84$, $\text{ACC}=0.87$). By contrast, on datasets with narrow low-density bridges or fine sub-clusters such as \texttt{compound} and \texttt{jain}, reducing label coverage leaves critical boundary micro-clusters unlabeled, underscoring that supervision is most valuable specifically along ambiguous inter-cluster boundaries rather than in dense cluster interiors.
+
+\begin{table}[!htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4.5pt}
+	\renewcommand{\arraystretch}{1.05}
+	\resizebox{\linewidth}{!}{%
+	\begin{tabular}{l c c c c c c}
+		\toprule
+		Dataset & Label \% & Labeled Micros & Sup.\ Edges & Test NMI & Test ARI & Test ACC \\
+		\midrule
+		noisy\_moons & 10\%  & 71/100  & 715/1485  & 1.00 & 1.00 & 1.00 \\
+		             & 25\%  & 92/100  & 1256/1485 & 1.00 & 1.00 & 1.00 \\
+		             & 50\%  & 100/100 & 1485/1485 & 1.00 & 1.00 & 1.00 \\
+		             & 100\% & 100/100 & 1485/1485 & 1.00 & 1.00 & 1.00 \\
+		\midrule
+		compound     & 10\%  & 28/91   & 138/1229  & 0.21 & 0.01 & 0.38 \\
+		             & 25\%  & 51/91   & 428/1229  & 0.69 & 0.48 & 0.64 \\
+		             & 50\%  & 76/91   & 885/1229  & 0.94 & 0.93 & 0.89 \\
+		             & 100\% & 91/91   & 1229/1229 & 1.00 & 1.00 & 1.00 \\
+		\midrule
+		jain         & 10\%  & 26/50   & 98/368    & 0.00 & 0.00 & 0.74 \\
+		             & 25\%  & 38/50   & 212/368   & 0.00 & 0.00 & 0.74 \\
+		             & 50\%  & 43/50   & 274/368   & 0.00 & 0.00 & 0.74 \\
+		             & 100\% & 50/50   & 368/368   & 1.00 & 1.00 & 1.00 \\
+		\midrule
+		banknote     & 10\%  & 25/25   & 90/90     & 0.81 & 0.86 & 0.96 \\
+		             & 25\%  & 25/25   & 90/90     & 0.81 & 0.86 & 0.96 \\
+		             & 50\%  & 25/25   & 90/90     & 0.81 & 0.86 & 0.96 \\
+		             & 100\% & 25/25   & 90/90     & 0.81 & 0.86 & 0.96 \\
+		\midrule
+		digits       & 10\%  & 84/120  & 1400/2856 & 0.95 & 0.87 & 0.89 \\
+		             & 25\%  & 115/120 & 2589/2856 & 0.99 & 0.99 & 1.00 \\
+		             & 50\%  & 120/120 & 2856/2856 & 0.99 & 0.99 & 1.00 \\
+		             & 100\% & 120/120 & 2856/2856 & 0.99 & 0.99 & 1.00 \\
+		\midrule
+		pendigits    & 10\%  & 119/120 & 2814/2856 & 0.92 & 0.78 & 0.77 \\
+		             & 25\%  & 120/120 & 2856/2856 & 0.94 & 0.84 & 0.87 \\
+		             & 50\%  & 120/120 & 2856/2856 & 0.94 & 0.85 & 0.87 \\
+		             & 100\% & 120/120 & 2856/2856 & 0.94 & 0.84 & 0.87 \\
+		\bottomrule
+	\end{tabular}%
+	}
+	\caption{Partial-supervision label-budget ablation on representative synthetic and real datasets. Only the specified fraction of training samples carries labels; micro-clusters propagate labels locally, and the merge scorer is trained only on edges whose endpoints have labels.}
+	\label{tab:label_budget}
+\end{table}
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=0.96\linewidth]{../figures/label_budget_curves.png}
+	\caption{Label-budget sensitivity across six datasets: Test NMI (left) and Test ARI (right) as the labeled training fraction increases from $10\%$ to $100\%$.}
+	\label{fig:label_budget}
+\end{figure}
+
+\noindent\textbf{Comparison against Supervised Baselines and Transformer Ablation.}
+To provide a fair comparison when training labels are available, Table~\ref{tab:supervised_comp} and Figure~\ref{fig:supervised_comp} evaluate GOTHIC alongside four supervised and semi-supervised methods trained on the exact same $\mathcal{D}_{\mathrm{tr}}$ split: \emph{Seeded-KMeans}~\cite{basu2002seeded}, \emph{NCA+KMeans}~\cite{goldberger2004nca}, \emph{Sup-MLP}, and \emph{Sup-PairMLP} (the no-Transformer ablation of GOTHIC). Several clear patterns emerge. First, GOTHIC decisively outperforms semi-supervised centroid clustering (\emph{Seeded-KMeans}, 20-dataset mean NMI/ARI/ACC of $0.66/0.60/0.81$ vs.\ GOTHIC's $0.94/0.90/0.96$) and supervised linear metric learning (\emph{NCA+KMeans}, mean $0.67/0.62/0.82$), both of which still fail on non-convex manifolds such as \texttt{noisy\_circles} ($\text{ARI}=0.00$), \texttt{jain} ($\text{ARI}\le 0.31$), and \texttt{banknote} ($\text{ARI}\le 0.59$). Second, comparing GOTHIC against \emph{Sup-PairMLP} isolates the contribution of global Transformer self-attention across the micro-cluster graph: removing the Transformer encoder drops mean ARI across the $20$ datasets from $0.90$ to $0.86$ and causes substantial degradation on complex real benchmarks, including \texttt{breast\_cancer} ($\text{ARI}$ $0.83 \to 0.33$, $\text{ACC}$ $0.96 \to 0.80$), \texttt{vehicle} ($\text{ARI}$ $0.64 \to 0.34$, $\text{ACC}$ $0.74 \to 0.51$), and \texttt{pendigits} ($\text{ARI}$ $0.93 \to 0.71$, $\text{ACC}$ $0.96 \to 0.76$). Finally, while a closed-set point-wise classifier (\emph{Sup-MLP}, mean $0.94/0.94/0.98$) achieves high accuracy on well-separated tabular splits, GOTHIC matches its $20$-dataset mean NMI ($0.94$) and outperforms it on higher-dimensional small-sample benchmarks such as \texttt{ionosphere} ($\text{ACC}=0.99$ vs.\ $0.77$) and \texttt{breast\_cancer} ($\text{ACC}=0.96$ vs.\ $0.95$), without relying on a fixed $C$-way classification head.
+
+\begin{table*}[!htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{3.5pt}
+	\renewcommand{\arraystretch}{1.05}
+	\resizebox{\textwidth}{!}{%
+	\begin{tabular}{l ccc ccc ccc ccc ccc}
+		\toprule
+		& \multicolumn{3}{c}{\textbf{GOTHIC (Ours)}} & \multicolumn{3}{c}{\textbf{Sup-PairMLP (No Transf.)}} & \multicolumn{3}{c}{\textbf{Seeded-KMeans}} & \multicolumn{3}{c}{\textbf{NCA+KMeans}} & \multicolumn{3}{c}{\textbf{Sup-MLP}} \\
+		\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}
+		Dataset & NMI & ARI & ACC & NMI & ARI & ACC & NMI & ARI & ACC & NMI & ARI & ACC & NMI & ARI & ACC \\
+		\midrule
+		compound       & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.97 & 0.97 & 0.99 & 0.75 & 0.55 & 0.70 & 0.84 & 0.73 & 0.86 & 0.97 & 0.98 & 0.99 \\
+		jain           & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.39 & 0.31 & 0.78 & 0.16 & -0.07 & 0.51 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		noisy\_circles & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.00 & 0.00 & 0.50 & 0.00 & 0.00 & 0.50 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		pathbased      & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.49 & 0.39 & 0.65 & 0.51 & 0.41 & 0.68 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		wine           & 0.86 & 0.78 & 0.94 & 0.86 & 0.84 & 0.94 & 0.82 & 0.78 & 0.92 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		breast\_cancer & \textbf{0.77} & \textbf{0.83} & \textbf{0.96} & 0.35 & 0.33 & 0.80 & 0.20 & 0.15 & 0.72 & 0.43 & 0.42 & 0.83 & 0.74 & 0.80 & 0.95 \\
+		digits         & 0.99 & 0.98 & \textbf{1.00} & 0.99 & 0.99 & \textbf{1.00} & 0.89 & 0.79 & 0.85 & 0.87 & 0.72 & 0.79 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		olivetti\_faces& 0.93 & 0.46 & 0.80 & 0.95 & 0.63 & 0.79 & 0.95 & 0.68 & 0.85 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		banknote       & 0.81 & 0.86 & 0.96 & 0.81 & 0.86 & 0.96 & 0.01 & 0.01 & 0.57 & 0.48 & 0.59 & 0.88 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		ionosphere     & \textbf{0.90} & \textbf{0.94} & \textbf{0.99} & \textbf{0.90} & \textbf{0.94} & \textbf{0.99} & 0.83 & 0.89 & 0.97 & 0.20 & 0.16 & 0.73 & 0.29 & 0.26 & 0.77 \\
+		vehicle        & 0.71 & 0.64 & 0.74 & 0.57 & 0.34 & 0.51 & 0.62 & 0.55 & 0.70 & 0.49 & 0.38 & 0.49 & \textbf{0.83} & \textbf{0.80} & \textbf{0.91} \\
+		segment        & 0.79 & 0.67 & 0.81 & 0.79 & 0.67 & 0.81 & 0.60 & 0.45 & 0.62 & 0.75 & 0.64 & 0.76 & \textbf{0.96} & \textbf{0.94} & \textbf{0.97} \\
+		pendigits      & 0.96 & 0.93 & 0.96 & 0.91 & 0.71 & 0.76 & 0.81 & 0.72 & 0.81 & 0.80 & 0.69 & 0.78 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		\midrule
+		\textbf{Mean (All 20)} & \textbf{0.94} & 0.90 & 0.96 & 0.91 & 0.86 & 0.93 & 0.66 & 0.60 & 0.81 & 0.67 & 0.62 & 0.82 & \textbf{0.94} & \textbf{0.94} & \textbf{0.98} \\
+		\bottomrule
+	\end{tabular}%
+	}
+	\caption{Comparison against supervised/semi-supervised baselines and Transformer ablation (\emph{Sup-PairMLP}) under the identical $80\%/20\%$ split. Results are shown for $13$ representative datasets alongside the overall mean across all $20$ benchmarks.}
+	\label{tab:supervised_comp}
+\end{table*}
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.98\linewidth]{../figures/supervised_comparison.png}
+	\caption{(a) Mean NMI, ARI, and ACC across all $20$ datasets comparing GOTHIC against supervised/semi-supervised baselines, the no-Transformer ablation (\emph{Sup-PairMLP}), and the closed-set classifier upper bound (\emph{Sup-MLP}). (b) Per-dataset Transformer ablation on complex real benchmarks, illustrating substantial ARI/ACC gains from self-attention contextualization.}
+	\label{fig:supervised_comp}
+\end{figure*}
+
+\noindent\textbf{Comparison against Recent Granular-Ball / Micro-Cluster Baselines.}
+To position GOTHIC against modern micro-cluster and granular-ball methods beyond classical PNN~\cite{franti2000pnn} and MST split-and-merge~\cite{zhong2011mst}, Table~\ref{tab:gb_comp} and Figure~\ref{fig:gb_comp} evaluate \emph{GBSC}~\cite{xie2023gbsc} (IEEE TKDE 2023), \emph{GB-DP}~\cite{cheng2023gbdp} (IEEE TNNLS 2023), and \emph{GBC}~\cite{xia2022gbc} across all $20$ benchmarks under the identical $80\%/20\%$ protocol. Note that these three granular-ball baselines are fully unsupervised and operate without training-split label supervision; the comparison thus highlights what learned global self-attention merging adds over parameter-free granular-ball heuristics. On compact or well-separated clusters such as \texttt{d31}, \texttt{r15}, and \texttt{seeds}, \emph{GBSC} and \emph{GB-DP} recover strong partitions ($\text{ACC}=0.95$--$1.00$), and \emph{GBSC} achieves $0.94$ ACC on \texttt{wine} and $1.00$ on \texttt{flame} and \texttt{noisy\_moons} (averaging $0.62/0.52/0.73$ in NMI/ARI/ACC across all $20$ datasets—surpassing standard point-level Spectral Clustering at $0.39$ NMI). However, analytical ball-radius affinities and density-peak heuristics struggle on non-convex multi-scale connectivity (\texttt{noisy\_circles} $\text{ACC}=0.51$--$0.57$; \texttt{compound} $0.62$--$0.79$) and higher-dimensional real spaces (\texttt{digits} \emph{GBSC} $0.12$, \emph{GBC} $0.25$, \emph{GB-DP} $0.64$; \texttt{pendigits} \emph{GBSC} $0.38$, \emph{GBC} $0.21$, \emph{GB-DP} $0.72$), whereas GOTHIC's learned merge policy sustains $0.94/0.90/0.96$ overall.
+
+\begin{table*}[!htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.02}
+	\resizebox{0.92\textwidth}{!}{%
+	\begin{tabular}{l ccc ccc ccc ccc}
+		\toprule
+		& \multicolumn{3}{c}{\textbf{GOTHIC (Ours)}} & \multicolumn{3}{c}{\textbf{GBSC (TKDE 2023)}} & \multicolumn{3}{c}{\textbf{GB-DP (TNNLS 2023)}} & \multicolumn{3}{c}{\textbf{GBC (Hier.\ GB)}} \\
+		\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+		Dataset & NMI & ARI & ACC & NMI & ARI & ACC & NMI & ARI & ACC & NMI & ARI & ACC \\
+		\midrule
+		compound       & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.76 & 0.65 & 0.79 & 0.59 & 0.35 & 0.62 & 0.77 & 0.74 & 0.76 \\
+		aggregation    & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.89 & 0.78 & 0.87 & 0.90 & 0.85 & 0.92 & 0.79 & 0.68 & 0.77 \\
+		d31            & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.99 & 0.95 & 0.95 & 0.96 & 0.83 & 0.86 \\
+		flame          & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.22 & 0.01 & 0.60 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		jain           & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.60 & 0.65 & 0.91 & 0.12 & -0.10 & 0.55 & 0.06 & 0.05 & 0.76 \\
+		noisy\_circles & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.00 & 0.00 & 0.51 & 0.01 & 0.02 & 0.57 & 0.06 & 0.00 & 0.54 \\
+		pathbased      & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.59 & 0.48 & 0.75 & 0.48 & 0.34 & 0.57 & 0.22 & 0.05 & 0.45 \\
+		r15            & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.95 & 0.82 & 0.82 \\
+		noisy\_moons   & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.09 & 0.01 & 0.55 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+		wine           & \textbf{0.86} & 0.78 & \textbf{0.94} & 0.85 & \textbf{0.83} & \textbf{0.94} & 0.76 & 0.67 & 0.86 & 0.63 & 0.41 & 0.56 \\
+		iris           & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.66 & 0.56 & 0.80 & 0.73 & 0.55 & 0.67 & 0.76 & 0.67 & 0.87 \\
+		breast\_cancer & \textbf{0.77} & \textbf{0.83} & \textbf{0.96} & 0.35 & 0.33 & 0.80 & 0.62 & 0.65 & 0.90 & 0.39 & 0.38 & 0.81 \\
+		digits         & \textbf{0.99} & \textbf{0.98} & \textbf{1.00} & 0.04 & 0.00 & 0.12 & 0.77 & 0.51 & 0.64 & 0.32 & 0.06 & 0.25 \\
+		olivetti\_faces& \textbf{0.93} & \textbf{0.46} & \textbf{0.80} & 0.75 & 0.15 & 0.38 & 0.86 & 0.36 & 0.55 & 0.74 & 0.15 & 0.36 \\
+		seeds          & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.50 & 0.39 & 0.62 \\
+		banknote       & \textbf{0.81} & \textbf{0.86} & \textbf{0.96} & 0.13 & 0.05 & 0.62 & 0.41 & 0.33 & 0.79 & 0.01 & 0.00 & 0.54 \\
+		ionosphere     & \textbf{0.90} & \textbf{0.94} & \textbf{0.99} & 0.00 & 0.00 & 0.64 & 0.00 & 0.00 & 0.64 & 0.00 & 0.00 & 0.64 \\
+		vehicle        & \textbf{0.71} & \textbf{0.64} & \textbf{0.74} & 0.46 & 0.36 & 0.48 & 0.49 & 0.38 & 0.50 & 0.01 & 0.00 & 0.27 \\
+		segment        & \textbf{0.79} & \textbf{0.67} & \textbf{0.81} & 0.61 & 0.30 & 0.51 & 0.56 & 0.38 & 0.59 & 0.61 & 0.39 & 0.50 \\
+		pendigits      & \textbf{0.96} & \textbf{0.93} & \textbf{0.96} & 0.62 & 0.33 & 0.38 & 0.76 & 0.61 & 0.72 & 0.22 & 0.04 & 0.21 \\
+		\midrule
+		\textbf{Mean (All 20)} & \textbf{0.94} & \textbf{0.90} & \textbf{0.96} & 0.62 & 0.52 & 0.73 & 0.57 & 0.44 & 0.71 & 0.50 & 0.38 & 0.63 \\
+		\bottomrule
+	\end{tabular}%
+	}
+	\caption{Comparison across all $20$ datasets between GOTHIC and recent granular-ball / micro-cluster clustering baselines (\emph{GBSC}, \emph{GB-DP}, and \emph{GBC}) under the shared $80\%/20\%$ split protocol. Granular-ball baselines operate without training-split labels, whereas GOTHIC learns its merge policy from training edge supervision.}
+	\label{tab:gb_comp}
+\end{table*}
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.98\linewidth]{../figures/gb_comparison.png}
+	\caption{(a) Mean NMI, ARI, and ACC across all $20$ datasets comparing GOTHIC against granular-ball baselines (\emph{GBSC}, \emph{GB-DP}, \emph{GBC}). (b) Test ACC on challenging non-convex and higher-dimensional benchmarks.}
+	\label{fig:gb_comp}
+\end{figure*}
+
+\noindent\textbf{Statistical Significance Across Benchmarks.}
+To verify that the benchmark improvements across Tables~\ref{tab:metrics_synth_a}--\ref{tab:gb_comp} are statistically consistent rather than driven by a small subset of datasets, we perform paired one-sided Wilcoxon signed-rank tests across all $20$ benchmarks ($19$ completed datasets for Spectral Clustering). GOTHIC significantly outperforms all $10$ core unsupervised baselines across all metrics ($p \le 3.27\times 10^{-4}$ for NMI, ARI, and ACC against k-means, Spectral, DBSCAN, AMD-DBSCAN, MDBSCAN, HDBSCAN, INSDPC, IDEC, GNN, and Contrastive GNN), as well as all three granular-ball baselines (\emph{GBSC}: $p=3.27\times 10^{-4}$ NMI/ARI, $4.91\times 10^{-4}$ ACC; \emph{GB-DP} and \emph{GBC}: $p=9.82\times 10^{-5}$ across NMI, ARI, and ACC). Among label-guided clustering competitors, GOTHIC also achieves statistically significant gains over \emph{Seeded-KMeans} ($p=1.76\times 10^{-4}$ NMI; $6.98\times 10^{-4}$ ARI; $3.56\times 10^{-4}$ ACC) and \emph{NCA+KMeans} ($p=5.92\times 10^{-4}$ NMI; $2.09\times 10^{-3}$ ARI; $1.32\times 10^{-3}$ ACC), as well as over the no-Transformer ablation \emph{Sup-PairMLP} ($p=0.0398$ NMI; $0.0216$ ACC). Conversely, differences relative to the closed-set classifier upper bound \emph{Sup-MLP} are not statistically significant ($p=0.203$ across NMI, ARI, and ACC), confirming that GOTHIC matches direct point-wise classification accuracy on average without sacrificing a class-agnostic clustering formulation.
+
+\noindent\textbf{Multi-Seed Split Robustness, Single-Rule Fixed Configuration, and Graph Stabilization.}
+To assess sensitivity to random seed, train/test partitioning strategy, and per-dataset hyperparameter choices (Section~\ref{subsec:protocol_metrics}), we evaluate (i) GOTHIC across $5$ standard \emph{random} $80\%/20\%$ splits ($\text{seeds}\in\{42,0,1,2,3\}$) alongside $3$ initialization seeds under the deterministic balanced split, and (ii) a single shared hyperparameter rule (\emph{GOTHIC-Fixed}, $n_{\text{micro}}=\min(60,\max(3k_{\text{target}},\lfloor 0.1N_{\mathrm{tr}}\rfloor))$, $q=0.35$, $L=2$, $d_{\mathrm{model}}=32$, \texttt{auto} PCA for $d>100$) with and without our optional connectivity stabilization ($k_{\min}=4$ nearest-neighbor degree floor and confidence-first merging \texttt{prob\_floor}$=0.5$). Table~\ref{tab:robustness_summary} and Figure~\ref{fig:robustness_runtime}(a) summarize the results across all $20$ datasets.
+
+Several important findings emerge. First, on all $9$ synthetic non-convex manifolds, GOTHIC's advantage is virtually invariant to split strategy and seed: under $5$ random $80\%/20\%$ splits, tuned GOTHIC averages $\text{ARI}=0.98, \text{ACC}=0.99$ and \emph{GOTHIC-Fixed+kNN} averages $\text{ARI}=0.96, \text{ACC}=0.99$ (mean std $0.008$), compared to $k$-means at $\text{ARI}=0.54, \text{ACC}=0.79$. Second, on overlapping real datasets under the \emph{naive} fixed quantile ($q=0.35$, $k_{\min}=0$), sparse boundary micro-clusters become degree-$0$ isolated nodes, causing \emph{GOTHIC-Fixed Naive} to collapse ($\text{NMI}=0.00$) on \texttt{breast\_cancer} ($\text{ACC}=0.63$), \texttt{ionosphere} ($\text{ACC}=0.64$), and \texttt{segment} ($\text{ACC}=0.14$) and lowering the $20$-dataset mean to $\text{ARI}=0.73, \text{ACC}=0.85$. Enabling the $k_{\min}=4$ connectivity floor and two-stage Union-Find (\emph{GOTHIC-Fixed+kNN}) eliminates every collapse, boosting single-rule balanced performance to $\text{ARI}=0.83, \text{ACC}=0.91$ and random $5$-seed performance to $\text{ARI}=0.77, \text{ACC}=0.89$ (including raising \texttt{banknote} under random splits from $0.55\pm 0.02$ to $0.99\pm 0.01$ and \texttt{breast\_cancer} from $0.63$ to $0.91\pm 0.04$). Third, random $80\%/20\%$ splits on small overlapping tabular sets such as \texttt{wine} ($\text{ACC}=0.73\pm 0.06$) and \texttt{vehicle} ($\text{ACC}=0.49\pm 0.05$) remain noticeably harder than density-balanced core evaluation because Euclidean $k$-means over-clustering on unscaled raw coordinates blurs inter-class boundaries.
+
+\begin{table*}[!htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.04}
+	\resizebox{\textwidth}{!}{%
+	\begin{tabular}{l cccc cccc cc}
+		\toprule
+		& \multicolumn{2}{c}{\textbf{GOTHIC (Tuned)}} & \multicolumn{2}{c}{\textbf{Fixed Naive (Bal.)}} & \multicolumn{2}{c}{\textbf{Fixed+kNN (Bal.)}} & \multicolumn{2}{c}{\textbf{Fixed+kNN (Rand 5-s)}} & \multicolumn{2}{c}{\textbf{k-means (Rand 5-s)}} \\
+		\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+		Dataset / Group & Rand 5-s & Bal 3-s & ARI & ACC & ARI & ACC & ARI & ACC (mean$\pm$std) & ARI & ACC (mean$\pm$std) \\
+		\midrule
+		compound       & 0.99$\pm$0.01 & 1.00$\pm$0.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.94 & 0.97$\pm$0.02 & 0.48 & 0.68$\pm$0.04 \\
+		jain           & 1.00$\pm$0.00 & 1.00$\pm$0.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00$\pm$0.00 & 0.34 & 0.79$\pm$0.04 \\
+		noisy\_circles & 0.99$\pm$0.00 & 1.00$\pm$0.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.98 & 0.99$\pm$0.00 & 0.00 & 0.52$\pm$0.01 \\
+		pathbased      & 0.99$\pm$0.01 & 0.99$\pm$0.01 & 0.64 & 0.87 & 0.64 & 0.87 & 0.93 & 0.98$\pm$0.01 & 0.45 & 0.73$\pm$0.02 \\
+		wine           & 0.73$\pm$0.06 & 0.94$\pm$0.00 & 0.59 & 0.78 & 0.59 & 0.78 & 0.32 & 0.69$\pm$0.07 & 0.38 & 0.72$\pm$0.07 \\
+		breast\_cancer & 0.90$\pm$0.03 & 0.86$\pm$0.07 & 0.00 & 0.63 & 0.67 & 0.91 & 0.68 & 0.91$\pm$0.04 & 0.45 & 0.84$\pm$0.02 \\
+		digits         & 0.98$\pm$0.01 & 0.99$\pm$0.01 & 0.88 & 0.90 & 0.88 & 0.90 & 0.91 & 0.96$\pm$0.02 & 0.67 & 0.80$\pm$0.01 \\
+		olivetti\_faces& 0.75$\pm$0.10 & 0.75$\pm$0.03 & 0.52 & 0.75 & 0.51 & 0.72 & 0.41 & 0.68$\pm$0.04 & 0.48 & 0.63$\pm$0.04 \\
+		banknote       & 0.55$\pm$0.02 & 0.69$\pm$0.19 & 0.86 & 0.96 & 0.86 & 0.96 & 0.97 & 0.99$\pm$0.01 & 0.03 & 0.60$\pm$0.01 \\
+		ionosphere     & 0.88$\pm$0.04 & 0.97$\pm$0.01 & 0.00 & 0.64 & 0.83 & 0.96 & 0.44 & 0.85$\pm$0.05 & 0.19 & 0.73$\pm$0.07 \\
+		vehicle        & 0.49$\pm$0.07 & 0.61$\pm$0.13 & 0.39 & 0.63 & 0.31 & 0.59 & 0.19 & 0.49$\pm$0.05 & 0.14 & 0.47$\pm$0.03 \\
+		segment        & 0.76$\pm$0.04 & 0.81$\pm$0.00 & 0.00 & 0.14 & 0.66 & 0.78 & 0.63 & 0.77$\pm$0.04 & 0.43 & 0.51$\pm$0.01 \\
+		pendigits      & 0.80$\pm$0.03 & 0.85$\pm$0.08 & 0.63 & 0.67 & 0.65 & 0.73 & 0.66 & 0.76$\pm$0.06 & 0.55 & 0.67$\pm$0.01 \\
+		\midrule
+		\textbf{Mean Synthetic (9)} & \textbf{0.99} & \textbf{1.00} & 0.96 & 0.99 & 0.96 & 0.99 & 0.96 & \textbf{0.99} & 0.54 & 0.79 \\
+		\textbf{Mean Real (11)}     & 0.78 & \textbf{0.86} & 0.53 & 0.74 & 0.72 & 0.85 & 0.61 & 0.81 & 0.41 & 0.71 \\
+		\textbf{Mean All (20)}      & 0.88 & \textbf{0.92} & 0.73 & 0.85 & 0.83 & 0.91 & 0.77 & 0.89 & 0.47 & 0.74 \\
+		\bottomrule
+	\end{tabular}%
+	}
+	\caption{Multi-seed split sensitivity and single-rule graph stabilization across $13$ representative datasets and $20$-dataset summary means. Tuned GOTHIC columns report ACC (mean$\pm$std); \emph{Fixed Naive} uses a single shared config ($q=0.35, L=2, k_{\min}=0$), whereas \emph{Fixed+kNN} enables $k_{\min}=4$ and confidence-first merging (\texttt{prob\_floor}$=0.5$).}
+	\label{tab:robustness_summary}
+\end{table*}
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.98\linewidth]{../figures/robustness_runtime.png}
+	\caption{(a) Mean ACC and ARI across all $20$ datasets comparing tuned balanced/random splits against single-rule \emph{Fixed Naive} and \emph{Fixed+kNN} stabilization. (b) Total CPU wall-clock runtime across datasets ordered by sample count $N$.}
+	\label{fig:robustness_runtime}
+\end{figure*}
+
+\noindent\textbf{CPU Runtime and Scalability Analysis.}
+Table~\ref{tab:runtime_comp} and Figure~\ref{fig:robustness_runtime}(b) report end-to-end CPU wall-clock execution time (training/fitting plus test assignment) across $8$ benchmarks spanning small tabular sets (\texttt{wine}, $N=178$), high-dimensional images (\texttt{olivetti\_faces}, $d=4096$), and larger-scale datasets (\texttt{pendigits}, $N=10{,}992$). Because over-clustering compresses the Transformer input from $N$ points to $K_{\mathrm{eff}}\le 120$ micro-nodes, GOTHIC runs in $4.4$--$11.4$\,s on small datasets, $21.8$--$33.9$\,s on medium benchmarks (\texttt{digits}, \texttt{segment}, \texttt{olivetti\_faces}), and $50.9$\,s on \texttt{pendigits}---roughly $3\times$ faster than point-level \emph{Contrastive GNN} on \texttt{digits} ($71.9$\,s) and \texttt{segment} ($102.6$\,s), while avoiding the $150$\,s CPU timeouts hit by Spectral Clustering (on \texttt{digits}, \texttt{segment}, \texttt{pendigits}) and Contrastive GNN (on \texttt{pendigits}).
+
+\begin{table*}[!htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4.5pt}
+	\renewcommand{\arraystretch}{1.04}
+	\resizebox{\textwidth}{!}{%
+	\begin{tabular}{l r r c c c c c c c}
+		\toprule
+		Dataset & $N$ & $d$ & GOTHIC & k-means & HDBSCAN & IDEC & Spectral & Contr.\ GNN & Sup-MLP \\
+		\midrule
+		wine           & 178    & 13   & 11.35\,s & 0.02\,s & 3.52\,s & 3.47\,s  & 3.62\,s   & 4.12\,s   & 0.15\,s \\
+		jain           & 373    & 2    & 5.27\,s  & 0.02\,s & 3.57\,s & 4.17\,s  & 3.78\,s   & 4.73\,s   & 0.16\,s \\
+		compound       & 399    & 2    & 7.98\,s  & 0.04\,s & 3.62\,s & 4.33\,s  & 3.72\,s   & 4.38\,s   & 0.18\,s \\
+		olivetti\_faces& 400    & 4096 & 33.90\,s & 94.91\,s& 7.69\,s & 26.54\,s & 9.95\,s   & 30.97\,s  & 3.11\,s \\
+		breast\_cancer & 569    & 30   & 4.36\,s  & 0.02\,s & 3.58\,s & 4.13\,s  & 3.82\,s   & 5.03\,s   & 0.19\,s \\
+		digits         & 1{,}797& 64   & 21.75\,s & 0.16\,s & 8.40\,s & 13.78\,s & $>$150\,s & 71.88\,s  & 0.28\,s \\
+		segment        & 2{,}310& 19   & 31.84\,s & 0.25\,s & 7.65\,s & 19.93\,s & $>$150\,s & 102.59\,s & 0.76\,s \\
+		pendigits      & 10{,}992& 16  & 50.94\,s & 0.26\,s & 5.43\,s & 10.84\,s & $>$150\,s & $>$150\,s & 2.71\,s \\
+		\bottomrule
+	\end{tabular}%
+	}
+	\caption{Total CPU wall-clock runtime (fit + out-of-sample test prediction, single run with $150$\,s cap on baselines) across datasets ordered by sample size $N$.}
+	\label{tab:runtime_comp}
+\end{table*}
+
+\subsection{Qualitative analysis and cross-benchmark summary}
+\label{subsec:qualitative}
+
+Figure~\ref{fig:qual_heatmaps} summarizes performance across all $20$ datasets and $11$ core methods (Tables~\ref{tab:metrics_synth_a}--\ref{tab:metrics_real_b}). GOTHIC maintains consistently high scores across diverse regimes---particularly on connectivity-driven manifolds (\texttt{noisy\_circles}, \texttt{pathbased}, \texttt{compound}) and heterogeneous real datasets (\texttt{banknote}, \texttt{vehicle}, \texttt{segment}, \texttt{pendigits})---whereas unsupervised baselines fluctuate sharply across density scales and geometries.
+
+\begin{figure*}[t]
+	\centering
+	\begin{subfigure}[c]{0.55\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{../figures/gothic_acc_heatmap.png}
+		\caption{Per-dataset ACC across $20$ benchmarks.}
+	\end{subfigure}\hfill
+	\begin{subfigure}[c]{0.42\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{../figures/gothic_mean_metrics_heatmap.png}
+		\caption{Mean external metrics across $20$ datasets.}
+	\end{subfigure}
+	\caption{Visual comparison across all $20$ datasets and $11$ core methods from Tables~\ref{tab:metrics_synth_a}--\ref{tab:metrics_real_b} (Spectral averaged over $19$ completed datasets).}
+	\label{fig:qual_heatmaps}
+\end{figure*}
+
+Figure~\ref{fig:qual_micro_graphs} pairs ground-truth partitions with GOTHIC's micro-cluster graphs across four representative regimes: multi-density synthetic clusters (\texttt{compound}), non-convex nested rings (\texttt{noisy\_circles}), overlapping low-dimensional classes (\texttt{iris}), and large-scale $10$-class manifolds (\texttt{pendigits}, $N=10{,}992$, shown in 2D PCA projection). In each case, local $K$-means over-clustering decomposes non-convex shapes and ambiguous class interfaces into homogeneous micro-nodes, allowing sparse graph edges and learned merge probabilities to recover global cluster topology that Euclidean centroids or single-scale density thresholds misassign (e.g., boundary errors by $k$-means on \texttt{iris} and IDEC on \texttt{digits} in Table~\ref{tab:metrics_real}).
+
+\begin{figure*}[t]
+	\centering
+	\setlength{\tabcolsep}{1.5pt}
+	\renewcommand{\arraystretch}{0.85}
+	\begin{tabular}{cccc}
+		\includegraphics[width=0.228\linewidth,height=0.14\textheight,keepaspectratio]{../figures/compound_full_ground_truth.png} &
+		\includegraphics[width=0.228\linewidth,height=0.14\textheight,keepaspectratio]{../figures/noisy_circles_full_ground_truth.png} &
+		\includegraphics[width=0.228\linewidth,height=0.14\textheight,keepaspectratio]{../figures/iris_full_ground_truth.png} &
+		\includegraphics[width=0.228\linewidth,height=0.14\textheight,keepaspectratio]{../figures/pendigits_full_ground_truth.png} \\
+		\scriptsize \textbf{compound (GT)} &
+		\scriptsize \textbf{noisy\_circles (GT)} &
+		\scriptsize \textbf{iris (GT)} &
+		\scriptsize \textbf{pendigits (GT)} \\
+		\includegraphics[width=0.228\linewidth,height=0.14\textheight,keepaspectratio]{../figures/compound_micro_graph.png} &
+		\includegraphics[width=0.228\linewidth,height=0.14\textheight,keepaspectratio]{../figures/noisy_circles_micro_graph.png} &
+		\includegraphics[width=0.228\linewidth,height=0.14\textheight,keepaspectratio]{../figures/iris_micro_graph.png} &
+		\includegraphics[width=0.228\linewidth,height=0.14\textheight,keepaspectratio]{../figures/pendigits_micro_graph.png} \\
+		\scriptsize \textbf{compound (micro)} &
+		\scriptsize \textbf{noisy\_circles (micro)} &
+		\scriptsize \textbf{iris (micro)} &
+		\scriptsize \textbf{pendigits (micro)} \\
+	\end{tabular}
+	\caption{Ground-truth partitions (top row) and GOTHIC micro-cluster graphs (bottom row) across four representative benchmarks: \emph{compound}, \emph{noisy\_circles}, \emph{iris}, and \emph{pendigits} (2D PCA view).}
+	\label{fig:qual_micro_graphs}
+\end{figure*}
+
+\noindent\textbf{Limitations.}
+First, unlike purely unsupervised algorithms, GOTHIC requires training-split labels to derive edge targets $t_{ij}$ (though inference is label-free and $10\%$--$25\%$ labels often suffice, Table~\ref{tab:label_budget}). Because micro-node features include raw centroids $\boldsymbol{\mu}_m$, GOTHIC transfers well across spatially coherent synthetic manifolds under held-out unseen classes ($\text{ACC}=1.00$ on \texttt{aggregation}, $0.81$ on \texttt{d31}) but degrades sharply on shifted out-of-distribution unseen classes in real benchmarks ($\text{ACC}\approx 0.35$ on held-out \texttt{digits}/\texttt{pendigits} subsets). Second, the Transformer scorer adds training cost over classical baselines and assumes locally pure initial $K$-means cells: on strongly overlapping unscaled data (\texttt{wine}, \texttt{vehicle}), random $80\%/20\%$ splits underperform balanced splits (Table~\ref{tab:robustness_summary}). Third, while fixed global quantiles can isolate sparse boundary nodes, our $k_{\min}$ connectivity floor and confidence-first Union-Find mitigate this under a single shared rule.
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We presented \textbf{GOTHIC}, a graph-overclustered hierarchical clustering framework that transforms sample clustering into supervised micro-cluster merge-policy learning via Transformer self-attention and Union-Find agglomeration. Across $20$ synthetic and real benchmarks up to $N=10{,}992$ samples, GOTHIC achieves statistically significant improvements over $10$ core unsupervised baselines ($p \le 3.27\times 10^{-4}$, Wilcoxon signed-rank test), three granular-ball methods (\emph{GBSC}, \emph{GB-DP}, \emph{GBC}; $p \le 4.91\times 10^{-4}$), and supervised clustering baselines (\emph{Seeded-KMeans}, \emph{NCA+KMeans}; $p \le 2.09\times 10^{-3}$), running $\sim 3\times$ faster than point-level contrastive GNNs while sustaining $0.89$ random $5$-seed ACC under our single-rule \emph{Fixed+kNN} configuration. Future work includes coordinate-invariant node descriptors for zero-shot open-set transfer, sparse attention for $K_{\mathrm{eff}}\gg 10^3$, automated estimation of $k_{\mathrm{target}}$, and unsupervised consensus bootstrapping of edge targets.
+
+\section*{Statements and Declarations}
+\begin{itemize}
+	\item \textbf{Funding.} The authors did not receive support from any organization for the submitted work.
+	\item \textbf{Competing Interests.} The authors declare that they have no competing interests.
+	\item \textbf{Author Contributions.} All authors contributed to the study conception and design. A.M.K.\ and H.E.\ implemented the framework, conducted the experiments, and drafted the manuscript. M.S.T.\ contributed to methodology, validation, and writing---review and editing. All authors read and approved the final manuscript.
+	\item \textbf{Data and Code Availability.} All datasets used in this study are publicly available from the SIPU clustering benchmark repository, the UCI Machine Learning Repository, OpenML, and \texttt{scikit-learn}. The full source code, dataset loaders, hyperparameter configurations, and scripts to reproduce all experiments are publicly available at \href{https://github.com/amkharazi/GOTHIC}{https://github.com/amkharazi/GOTHIC}.
+\end{itemize}
+
+\bibliography{sn-bibliography}
+
+\end{document}

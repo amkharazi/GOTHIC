@@ -207,3 +207,19 @@ marimo/_lsp/
 __marimo__/
 
 .vscode
+
+# LaTeX build artifacts & local submission packages
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+paper content/sn-article-template/cover_letter.pdf
+paper content/sn-article-template/gothic_snapp_submission.zip
+gothic-rev (4).pdf
+experiments/external_baselines/
+experiments/results/outputs_fast_tune/
